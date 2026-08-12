@@ -6,13 +6,16 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
-.venv
-# Environment
-.env
-
-# Virtual environment
-.venv/
-data/archive/
+# Local Python environment and tool cache
 .venv/
 .uv-cache/
+
+# Local secrets
+.env
+
+# Generated historical indexes
+backend/data/archive/
+
+# React build artifacts
+node_modules/
+frontend/web/dist/

@@ -1,70 +1,67 @@
-# 🩺 MediMatch
+# MediMatch
 
-An AI-powered medical triage assistant for New Zealand.
+MediMatch is an AI-assisted medical triage and healthcare navigation prototype
+for New Zealand. It is currently a technical demonstration, not a clinical
+diagnostic product.
 
-## Features
+## Repository boundaries
 
-- Intelligent symptom triage
-- RAG-based OTC medicine recommendation
-- Google Maps clinic search
-- LangGraph workflow
-- Streamlit UI
+```text
+frontend/                 User interfaces only
+  legacy_streamlit/       Current Streamlit prototype
+  web/                    Future React + TypeScript client
 
-## Tech Stack
+backend/                  All Python server-side code
+  medimatch/api/          Future FastAPI HTTP routes
+  medimatch/services/     Application business orchestration
+  medimatch/database/     Future persistence layer
+  medimatch/core/         Configuration and shared backend concerns
+  medimatch/ai/           LangGraph, prompts, RAG, and AI tools
+  data/                   Runtime and pipeline medicine data
+  scripts/                Data and vector-index build scripts
+  tests/                  Backend and AI tests
 
-- Python
-- LangGraph
-- LangChain
+docs/                     Engineering journal and project documentation
+```
+
+The AI engine is part of the backend. The frontend must access it through the
+future FastAPI HTTP API rather than importing Python AI modules directly.
+
+## Current technology
+
+- Python 3.11 and uv
+- LangGraph and LangChain
 - Groq LLM
-- FAISS
-- HuggingFace Embeddings
-- Streamlit
+- FAISS and Hugging Face embeddings
+- Streamlit legacy UI
 
-## Project Structure
+FastAPI, PostgreSQL, and React have not been introduced yet.
 
-```
-app/
-data/
-scripts/
-docs/
-```
+## Local setup
 
-## Quick Start
+Create a root `.env` file based on `.env.example`, then work from the backend
+directory:
 
-### 1. Install dependencies
-
-```bash
+```powershell
+cd backend
 uv sync
 ```
 
-### 2. Configure environment
+Run the current Streamlit prototype:
 
-Create
-
-```
-.env
+```powershell
+uv run streamlit run ../frontend/legacy_streamlit/app.py
 ```
 
-```
-GROQ_API_KEY=...
-GOOGLE_API_KEY=...
-```
+Run tests:
 
-### 3. Build Vector Database
-
-```bash
-uv run python scripts/build_vector_db.py
+```powershell
+uv run python -m unittest discover -s tests -v
 ```
 
-### 4. Run
+Rebuild the NZ medicine catalog when its source data changes:
 
-```bash
-uv run streamlit run main.py
+```powershell
+uv run python scripts/build_ingredient_candidates.py
+uv run python scripts/build_nz_medicine_catalog.py
 ```
-
-## Roadmap
-
-- [ ] Conversation Memory
-- [ ] Better Retrieval
-- [ ] MCP Integration
-- [ ] Docker Deployment
