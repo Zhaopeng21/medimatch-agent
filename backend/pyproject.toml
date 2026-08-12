@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "faiss-cpu",
+    "fastapi>=0.141.1",
     "langchain-community",
     "langchain-core",
     "langchain-groq",
@@ -18,4 +19,5 @@ dependencies = [
     "sentence-transformers",
     "streamlit",
     "torchvision>=0.28.0",
+    "uvicorn[standard]>=0.51.0",
 ]
