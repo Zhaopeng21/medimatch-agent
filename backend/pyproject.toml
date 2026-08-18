@@ -5,6 +5,7 @@ description = "Python backend and AI engine for MediMatch"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
+    "alembic>=1.19.1",
     "faiss-cpu",
     "fastapi>=0.141.1",
     "langchain-community",
@@ -13,10 +14,12 @@ dependencies = [
     "langchain-huggingface",
     "langgraph",
     "pandas",
+    "psycopg[binary]>=3.3.4",
     "pydantic",
     "python-dotenv",
     "requests",
     "sentence-transformers",
+    "sqlalchemy>=2.0.51",
     "streamlit",
     "torchvision>=0.28.0",
     "uvicorn[standard]>=0.51.0",
