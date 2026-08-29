@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, delete, select
@@ -34,6 +35,11 @@ def override_get_db():
 class UserRegistrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.jwt_secret_patch = patch(
+            "medimatch.core.security.JWT_SECRET_KEY",
+            "test-only-secret-that-is-longer-than-32-characters",
+        )
+        cls.jwt_secret_patch.start()
         Base.metadata.create_all(bind=test_engine)
         app.dependency_overrides[get_db] = override_get_db
         cls.client = TestClient(app)
@@ -43,6 +49,7 @@ class UserRegistrationTests(unittest.TestCase):
         app.dependency_overrides.pop(get_db, None)
         Base.metadata.drop_all(bind=test_engine)
         test_engine.dispose()
+        cls.jwt_secret_patch.stop()
 
     def setUp(self):
         with TestSessionLocal() as db:
@@ -118,6 +125,95 @@ class UserRegistrationTests(unittest.TestCase):
         )
 
         self.assertEqual(response.status_code, 422)
+
+    def test_login_returns_bearer_token_for_valid_credentials(self):
+        self.client.post(
+            "/api/v1/users/register",
+            json={
+                "email": "Login.User@Example.com",
+                "password": "correct-password",
+            },
+        )
+
+        response = self.client.post(
+            "/api/v1/users/login",
+            json={
+                "email": "login.user@example.com",
+                "password": "correct-password",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertTrue(body["access_token"])
+        self.assertEqual(body["token_type"], "bearer")
+        self.assertEqual(body["expires_in"], 1800)
+
+    def test_login_rejects_incorrect_password(self):
+        self.client.post(
+            "/api/v1/users/register",
+            json={
+                "email": "login@example.com",
+                "password": "correct-password",
+            },
+        )
+
+        response = self.client.post(
+            "/api/v1/users/login",
+            json={
+                "email": "login@example.com",
+                "password": "wrong-password",
+            },
+        )
+
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(
+            response.json(),
+            {"detail": "Incorrect email or password."},
+        )
+        self.assertEqual(response.headers["WWW-Authenticate"], "Bearer")
+
+    def test_me_returns_current_user_for_valid_token(self):
+        self.client.post(
+            "/api/v1/users/register",
+            json={
+                "email": "me@example.com",
+                "password": "correct-password",
+                "display_name": "Current User",
+            },
+        )
+        login_response = self.client.post(
+            "/api/v1/users/login",
+            json={
+                "email": "me@example.com",
+                "password": "correct-password",
+            },
+        )
+        token = login_response.json()["access_token"]
+
+        response = self.client.get(
+            "/api/v1/users/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["email"], "me@example.com")
+        self.assertEqual(response.json()["display_name"], "Current User")
+        self.assertNotIn("password_hash", response.json())
+
+    def test_me_rejects_missing_or_invalid_token(self):
+        missing_response = self.client.get("/api/v1/users/me")
+        invalid_response = self.client.get(
+            "/api/v1/users/me",
+            headers={"Authorization": "Bearer not-a-valid-token"},
+        )
+
+        self.assertEqual(missing_response.status_code, 401)
+        self.assertEqual(invalid_response.status_code, 401)
+        self.assertEqual(
+            missing_response.json(),
+            {"detail": "Could not validate credentials."},
+        )
 
 
 if __name__ == "__main__":
