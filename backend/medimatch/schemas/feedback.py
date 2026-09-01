@@ -34,6 +34,8 @@ class FeedbackResponse(BaseModel):
     category: FeedbackCategory
     message: str
     status: FeedbackStatus
+    admin_response: str | None
+    resolved_at: datetime | None
     created_at: datetime
     updated_at: datetime
 

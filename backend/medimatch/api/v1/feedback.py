@@ -6,7 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from medimatch.api.dependencies import get_current_user
+from medimatch.api.dependencies import get_current_member
 from medimatch.database.models.user import User
 from medimatch.database.repositories.feedback_repository import (
     create_feedback,
@@ -29,7 +29,7 @@ router = APIRouter(prefix="/feedback", tags=["feedback"])
 @router.post("", response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)
 def submit_feedback(
     payload: FeedbackCreate,
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User, Depends(get_current_member)],
     db: Annotated[Session, Depends(get_db)],
 ) -> FeedbackResponse:
     message = payload.message.strip()
@@ -50,7 +50,7 @@ def submit_feedback(
 
 @router.get("/me", response_model=FeedbackListResponse)
 def read_own_feedback(
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User, Depends(get_current_member)],
     db: Annotated[Session, Depends(get_db)],
 ) -> FeedbackListResponse:
     items, total = list_user_feedback(db, user_id=current_user.id)
@@ -64,7 +64,7 @@ def read_own_feedback(
 def update_own_feedback(
     feedback_id: UUID,
     payload: FeedbackUpdate,
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User, Depends(get_current_member)],
     db: Annotated[Session, Depends(get_db)],
 ) -> FeedbackResponse:
     feedback = get_user_feedback(
@@ -101,7 +101,7 @@ def update_own_feedback(
 @router.delete("/{feedback_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_own_feedback(
     feedback_id: UUID,
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User, Depends(get_current_member)],
     db: Annotated[Session, Depends(get_db)],
 ) -> None:
     feedback = get_user_feedback(

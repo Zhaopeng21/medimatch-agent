@@ -64,3 +64,15 @@ def get_current_admin(
             detail="Administrator access is required.",
         )
     return current_user
+
+
+def get_current_member(
+    current_user: Annotated[User, Depends(get_current_user)],
+) -> User:
+    """Require an ordinary member account rather than an administrator."""
+    if current_user.role != "user":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This action is available to ordinary user accounts only.",
+        )
+    return current_user
