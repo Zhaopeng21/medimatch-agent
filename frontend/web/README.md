@@ -9,8 +9,14 @@ React and TypeScript frontend for the MediMatch healthcare navigation service.
 - Restore the signed-in user through the protected `/api/v1/users/me` endpoint.
 - Sign out by clearing the browser-session token.
 
-The frontend stores the access token only in `sessionStorage`. It does not save
-symptoms or raw medical conversations.
+The frontend stores the access token only in `sessionStorage`. After sign-in,
+Open health navigator connects to the existing LangGraph engine through the
+JWT-protected FastAPI chat endpoint. It supports follow-up questions, triage
+state, safe map/medicine links and clearing the conversation.
+
+Chat and symptom context are RAM-only, not browser storage or a database.
+The backend uses owner-scoped temporary sessions with a 30-minute idle expiry.
+See ../../docs/web-ai-chat.md for startup, privacy boundaries and acceptance steps.
 
 ## Local development
 
