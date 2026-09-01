@@ -215,6 +215,85 @@ class UserRegistrationTests(unittest.TestCase):
             {"detail": "Could not validate credentials."},
         )
 
+    def test_registered_user_can_use_and_clear_chat_with_real_jwt(self):
+        from langchain_core.messages import AIMessage
+        from medimatch.services.chat_service import ChatService, get_chat_service
+
+        def reply(state):
+            return {**state, "messages": [AIMessage(content="Connected through JWT.")]}
+
+        service = ChatService(runner=reply)
+        app.dependency_overrides[get_chat_service] = lambda: service
+        self.addCleanup(app.dependency_overrides.pop, get_chat_service, None)
+        self.addCleanup(service.clear_all)
+        credentials = {"email": "chat@example.com", "password": "correct-password"}
+        self.assertEqual(self.client.post("/api/v1/users/register", json=credentials).status_code, 201)
+        token = self.client.post("/api/v1/users/login", json=credentials).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        response = self.client.post("/api/v1/chat", headers=headers, json={"message": "Hello"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["assistant_message"], "Connected through JWT.")
+        session_id = response.json()["session_id"]
+        self.assertEqual(self.client.delete(f"/api/v1/chat/{session_id}", headers=headers).status_code, 204)
+
+    def test_user_can_update_profile_and_change_password(self):
+        self.client.post(
+            "/api/v1/users/register",
+            json={"email": "settings@example.com", "password": "old-password"},
+        )
+        login = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "settings@example.com", "password": "old-password"},
+        )
+        headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+        profile = self.client.patch(
+            "/api/v1/users/me",
+            json={"display_name": "Updated Name"},
+            headers=headers,
+        )
+        password = self.client.put(
+            "/api/v1/users/me/password",
+            json={"current_password": "old-password", "new_password": "new-password"},
+            headers=headers,
+        )
+        old_login = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "settings@example.com", "password": "old-password"},
+        )
+        new_login = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "settings@example.com", "password": "new-password"},
+        )
+
+        self.assertEqual(profile.status_code, 200)
+        self.assertEqual(profile.json()["display_name"], "Updated Name")
+        self.assertEqual(password.status_code, 204)
+        self.assertEqual(old_login.status_code, 401)
+        self.assertEqual(new_login.status_code, 200)
+
+    def test_user_can_soft_deactivate_account_with_password(self):
+        self.client.post(
+            "/api/v1/users/register",
+            json={"email": "deactivate@example.com", "password": "correct-password"},
+        )
+        login = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "deactivate@example.com", "password": "correct-password"},
+        )
+        headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+        response = self.client.request(
+            "DELETE",
+            "/api/v1/users/me",
+            json={"password": "correct-password"},
+            headers=headers,
+        )
+        me = self.client.get("/api/v1/users/me", headers=headers)
+
+        self.assertEqual(response.status_code, 204)
+        self.assertEqual(me.status_code, 403)
+
 
 if __name__ == "__main__":
     unittest.main()
