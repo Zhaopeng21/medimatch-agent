@@ -227,6 +227,8 @@ export type UserFeedback = {
   category: FeedbackCategory;
   message: string;
   status: FeedbackStatus;
+  admin_response: string | null;
+  resolved_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -273,7 +275,37 @@ export type AdminDashboardSummary = {
   inactive_users: number;
   admin_users: number;
   published_medicine_records: number;
+  pending_feedback: number;
+  in_progress_feedback: number;
+  resolved_feedback: number;
   rag_management_enabled: false;
+};
+
+export type AdminFeedback = {
+  id: string;
+  category: FeedbackCategory;
+  message: string;
+  status: FeedbackStatus;
+  admin_response: string | null;
+  handled_by_user_id: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  updated_at: string;
+  submitter: {
+    id: string;
+    email: string;
+    display_name: string | null;
+  };
+};
+
+export type AdminFeedbackListResponse = {
+  items: AdminFeedback[];
+  total: number;
+  offset: number;
+  limit: number;
+  query: string | null;
+  status: FeedbackStatus | null;
+  category: FeedbackCategory | null;
 };
 
 export type AdminUserListResponse = {
@@ -324,5 +356,58 @@ export function getAdminAuditLogs(token: string, signal?: AbortSignal): Promise<
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
     signal,
+  });
+}
+
+export function getAdminFeedback(
+  token: string,
+  filters: {
+    query?: string;
+    status?: FeedbackStatus | '';
+    category?: FeedbackCategory | '';
+    offset?: number;
+    limit?: number;
+  },
+  signal?: AbortSignal,
+): Promise<AdminFeedbackListResponse> {
+  const params = new URLSearchParams({
+    offset: String(filters.offset ?? 0),
+    limit: String(filters.limit ?? 20),
+  });
+  if (filters.query?.trim()) params.set('q', filters.query.trim());
+  if (filters.status) params.set('status', filters.status);
+  if (filters.category) params.set('category', filters.category);
+  return request<AdminFeedbackListResponse>(`/api/v1/admin/feedback?${params.toString()}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+    signal,
+  });
+}
+
+export function updateAdminFeedback(
+  token: string,
+  feedbackId: string,
+  nextStatus: FeedbackStatus,
+  adminResponse: string | null,
+): Promise<AdminFeedback> {
+  return request<AdminFeedback>(`/api/v1/admin/feedback/${encodeURIComponent(feedbackId)}`, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({
+      status: nextStatus,
+      admin_response: adminResponse,
+    }),
+  });
+}
+
+export function deleteAdminFeedback(
+  token: string,
+  feedbackId: string,
+  reason: string,
+): Promise<void> {
+  return request<void>(`/api/v1/admin/feedback/${encodeURIComponent(feedbackId)}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ reason }),
   });
 }

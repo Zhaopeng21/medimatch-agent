@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { AdminFeedbackManagement } from '@/app/admin-feedback-management';
 import {
   ApiError,
   getAdminAuditLogs,
@@ -129,12 +130,15 @@ export function AdminDashboard({ token, currentUser, onBack, onLogout, onSession
         {error && <Alert variant="destructive" className="mb-6"><AlertTitle>Admin action failed</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
 
         {isLoading && !summary ? <div className="flex items-center gap-2 py-12 text-sm text-muted-foreground"><Spinner /> Loading admin data…</div> : summary && (
-          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Metric label="Total users" value={summary.total_users} icon={<UsersRound />} />
             <Metric label="Active users" value={summary.active_users} icon={<Activity />} />
             <Metric label="Inactive users" value={summary.inactive_users} icon={<Activity />} />
             <Metric label="Administrators" value={summary.admin_users} icon={<ShieldCheck />} />
             <Metric label="Read-only medicines" value={summary.published_medicine_records} icon={<LockKeyhole />} />
+            <Metric label="Pending feedback" value={summary.pending_feedback} icon={<Activity />} />
+            <Metric label="Feedback in progress" value={summary.in_progress_feedback} icon={<Activity />} />
+            <Metric label="Resolved feedback" value={summary.resolved_feedback} icon={<ShieldCheck />} />
           </div>
         )}
 
@@ -174,8 +178,8 @@ export function AdminDashboard({ token, currentUser, onBack, onLogout, onSession
             <CardContent className="space-y-4">
               {logs.map((log) => (
                 <div key={log.id} className="border-b pb-4 last:border-0 last:pb-0">
-                  <p className="font-medium">{log.action === 'user.deactivated' ? 'User deactivated' : 'User reactivated'}</p>
-                  <p className="mt-1 break-all text-xs text-muted-foreground">{typeof log.details.target_email === 'string' ? log.details.target_email : log.target_user_id}</p>
+                  <p className="font-medium">{auditLabel(log.action)}</p>
+                  <p className="mt-1 break-all text-xs text-muted-foreground">{typeof log.details.target_email === 'string' ? log.details.target_email : typeof log.details.feedback_id === 'string' ? `Feedback ${log.details.feedback_id}` : log.target_user_id}</p>
                   <p className="mt-2 text-xs text-muted-foreground">{new Intl.DateTimeFormat('en-NZ', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(log.created_at))}</p>
                 </div>
               ))}
@@ -183,9 +187,19 @@ export function AdminDashboard({ token, currentUser, onBack, onLogout, onSession
             </CardContent>
           </Card>
         </div>
+
+        <AdminFeedbackManagement token={token} onSessionExpired={onSessionExpired} onChanged={reload} />
       </div>
     </main>
   );
+}
+
+function auditLabel(action: string): string {
+  if (action === 'user.deactivated') return 'User deactivated';
+  if (action === 'user.activated') return 'User reactivated';
+  if (action === 'feedback.status_changed') return 'Feedback status changed';
+  if (action === 'feedback.response_updated') return 'Feedback response updated';
+  return action;
 }
 
 function Metric({ label, value, icon }: { label: string; value: number; icon: React.ReactNode }) {

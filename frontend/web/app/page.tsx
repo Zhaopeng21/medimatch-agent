@@ -190,7 +190,7 @@ export default function Home() {
     if (showFavourites) {
       return <FavouritesPage token={token} onBack={() => setShowFavourites(false)} onLogout={logout} onSessionExpired={sessionExpired} />;
     }
-    if (showFeedback) {
+    if (showFeedback && user.role === 'user') {
       return <FeedbackCenter token={token} onBack={() => setShowFeedback(false)} onLogout={logout} onSessionExpired={sessionExpired} />;
     }
     return <AccountView
@@ -351,7 +351,7 @@ function AccountView({ user, onLogout, onOpenNavigator, onOpenMedicineLibrary, o
             {user.role === 'admin' && <Button size="lg" variant="outline" className="h-11" onClick={onOpenAdmin}>Administration</Button>}
             <Button size="lg" variant="outline" className="h-11" onClick={onOpenSettings}>Account settings</Button>
             <Button size="lg" variant="outline" className="h-11" onClick={onOpenFavourites}>My favourites</Button>
-            <Button size="lg" variant="outline" className="h-11" onClick={onOpenFeedback}>Feedback</Button>
+            {user.role === 'user' && <Button size="lg" variant="outline" className="h-11" onClick={onOpenFeedback}>Feedback</Button>}
             <Button size="lg" variant="outline" className="h-11" onClick={onOpenMedicineLibrary}>Browse NZ medicines</Button>
             <Button size="lg" className="h-11" onClick={onOpenNavigator}>Open health navigator<ArrowRight data-icon="inline-end" /></Button>
           </div>

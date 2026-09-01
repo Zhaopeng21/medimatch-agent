@@ -18,6 +18,8 @@ explicit approval.
 
 ### 1. Complete ordinary user CRUD
 
+Status: completed on 2026-09-01.
+
 - User profile update.
 - Password change.
 - Account deactivation/deletion flow.
@@ -26,6 +28,8 @@ explicit approval.
 
 ### 2. Complete ordinary admin feedback operations
 
+Status: completed on 2026-09-01.
+
 - List and search feedback.
 - Filter by status and type.
 - Mark feedback as pending, in progress, or resolved.
@@ -33,6 +37,8 @@ explicit approval.
 - Keep privileged actions auditable.
 
 ### 3. Add Redis for temporary sessions and rate limiting
+
+Status: next planned stage.
 
 - Move temporary Agent conversation state from one-process memory to Redis.
 - Retain the 30-minute TTL and non-persistent privacy model.
