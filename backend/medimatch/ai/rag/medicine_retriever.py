@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from medimatch.ai.rag.vector_store import vector_db
+from medimatch.ai.rag.vector_store import load_vector_db
 
 
 @dataclass(frozen=True)
@@ -37,6 +37,7 @@ def _candidate_from_document(document) -> MedicineCandidate | None:
 
 def retrieve_medicine_candidates(query: str, limit: int = 5) -> list[MedicineCandidate]:
     """Return a small set of candidate records from the existing FAISS index."""
+    vector_db = load_vector_db()
     if not vector_db:
         return []
     try:

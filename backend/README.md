@@ -2,8 +2,19 @@
 
 This directory contains all Python server-side code, including the AI engine.
 
-The current runnable application is the legacy Streamlit prototype. From this
-directory, install dependencies and run it with:
+The FastAPI application includes registration, JWT login, current-user lookup,
+and a protected chat adapter to the existing LangGraph engine. From this directory:
+
+```powershell
+uv run uvicorn medimatch.server:app --reload --host 127.0.0.1 --port 8000
+```
+
+Start the React client separately in ../frontend/web. See
+[web chat startup and acceptance](../docs/web-ai-chat.md) for instructions and
+known AI limitations. Keep the existing .env settings. Chat state is temporary,
+owner-scoped process memory, so use one worker.
+
+The legacy Streamlit prototype remains available independently:
 
 ```powershell
 uv sync
@@ -16,5 +27,4 @@ Run the existing tests with:
 uv run python -m unittest discover -s tests -v
 ```
 
-`medimatch/server.py` is reserved for the future FastAPI entry point. The HTTP
-API has intentionally not been introduced during this structure-only migration.
+The web adapter does not change the AI workflow, prompts, retrieval or tools.
