@@ -31,6 +31,12 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { AccountSettings } from '@/app/account-settings';
+import { AdminDashboard } from '@/app/admin-dashboard';
+import { FavouritesPage } from '@/app/favourites-page';
+import { FeedbackCenter } from '@/app/feedback-center';
+import { HealthNavigator } from '@/app/health-navigator';
+import { MedicineLibrary } from '@/app/medicine-library';
 import {
   ApiError,
   getCurrentUser,
@@ -63,6 +69,12 @@ export default function Home() {
   const [notice, setNotice] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [showNavigator, setShowNavigator] = useState(false);
+  const [showMedicineLibrary, setShowMedicineLibrary] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showFavourites, setShowFavourites] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
 
   useEffect(() => {
     const token = sessionStorage.getItem(TOKEN_KEY);
@@ -121,13 +133,76 @@ export default function Home() {
   function logout() {
     sessionStorage.removeItem(TOKEN_KEY);
     setUser(null);
+    setShowNavigator(false);
+    setShowMedicineLibrary(false);
+    setShowAdmin(false);
+    setShowSettings(false);
+    setShowFavourites(false);
+    setShowFeedback(false);
     setEmail('');
     setPassword('');
     setNotice('You have signed out safely.');
   }
 
   if (user) {
-    return <AccountView user={user} onLogout={logout} />;
+    const token = sessionStorage.getItem(TOKEN_KEY) || '';
+    const sessionExpired = () => {
+      logout();
+      setNotice('Your session expired. Please sign in again.');
+    };
+    if (showAdmin && user.role === 'admin') {
+      return <AdminDashboard
+        token={token}
+        currentUser={user}
+        onBack={() => setShowAdmin(false)}
+        onLogout={logout}
+        onSessionExpired={() => {
+          logout();
+          setNotice('Your session expired or no longer has administrator access.');
+        }}
+      />;
+    }
+    if (showMedicineLibrary) {
+      return <MedicineLibrary
+        token={token}
+        onBack={() => setShowMedicineLibrary(false)}
+        onLogout={logout}
+        onSessionExpired={() => {
+          logout();
+          setNotice('Your session expired. Please sign in again.');
+        }}
+      />;
+    }
+    if (showNavigator) {
+      return <HealthNavigator
+        token={token}
+        onBack={() => setShowNavigator(false)}
+        onLogout={logout}
+        onSessionExpired={() => {
+          logout();
+          setNotice('Your session expired. Please sign in again.');
+        }}
+      />;
+    }
+    if (showSettings) {
+      return <AccountSettings token={token} user={user} onBack={() => setShowSettings(false)} onLogout={logout} onUserUpdated={setUser} onSessionExpired={sessionExpired} />;
+    }
+    if (showFavourites) {
+      return <FavouritesPage token={token} onBack={() => setShowFavourites(false)} onLogout={logout} onSessionExpired={sessionExpired} />;
+    }
+    if (showFeedback) {
+      return <FeedbackCenter token={token} onBack={() => setShowFeedback(false)} onLogout={logout} onSessionExpired={sessionExpired} />;
+    }
+    return <AccountView
+      user={user}
+      onLogout={logout}
+      onOpenNavigator={() => setShowNavigator(true)}
+      onOpenMedicineLibrary={() => setShowMedicineLibrary(true)}
+      onOpenAdmin={() => setShowAdmin(true)}
+      onOpenSettings={() => setShowSettings(true)}
+      onOpenFavourites={() => setShowFavourites(true)}
+      onOpenFeedback={() => setShowFeedback(true)}
+    />;
   }
 
   return (
@@ -244,7 +319,16 @@ export default function Home() {
   );
 }
 
-function AccountView({ user, onLogout }: { user: User; onLogout: () => void }) {
+function AccountView({ user, onLogout, onOpenNavigator, onOpenMedicineLibrary, onOpenAdmin, onOpenSettings, onOpenFavourites, onOpenFeedback }: {
+  user: User;
+  onLogout: () => void;
+  onOpenNavigator: () => void;
+  onOpenMedicineLibrary: () => void;
+  onOpenAdmin: () => void;
+  onOpenSettings: () => void;
+  onOpenFavourites: () => void;
+  onOpenFeedback: () => void;
+}) {
   const joined = new Intl.DateTimeFormat('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(user.created_at));
 
   return (
@@ -263,7 +347,14 @@ function AccountView({ user, onLogout }: { user: User; onLogout: () => void }) {
             <h1 className="text-4xl font-semibold tracking-[-0.04em]">Welcome, {user.display_name || user.email.split('@')[0]}.</h1>
             <p className="mt-3 text-muted-foreground">Your account and secure access token are working correctly.</p>
           </div>
-          <Button size="lg" className="h-11" disabled>Open health navigator<ArrowRight data-icon="inline-end" /></Button>
+          <div className="flex flex-wrap gap-3">
+            {user.role === 'admin' && <Button size="lg" variant="outline" className="h-11" onClick={onOpenAdmin}>Administration</Button>}
+            <Button size="lg" variant="outline" className="h-11" onClick={onOpenSettings}>Account settings</Button>
+            <Button size="lg" variant="outline" className="h-11" onClick={onOpenFavourites}>My favourites</Button>
+            <Button size="lg" variant="outline" className="h-11" onClick={onOpenFeedback}>Feedback</Button>
+            <Button size="lg" variant="outline" className="h-11" onClick={onOpenMedicineLibrary}>Browse NZ medicines</Button>
+            <Button size="lg" className="h-11" onClick={onOpenNavigator}>Open health navigator<ArrowRight data-icon="inline-end" /></Button>
+          </div>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
