@@ -1,0 +1,137 @@
+name: medimatch
+
+x-backend-environment: &backend-environment
+  DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-medimatch_app}:${POSTGRES_PASSWORD:-medimatch_local_password}@postgres:5432/${POSTGRES_DB:-medimatch}"
+  REDIS_URL: redis://redis:6379/0
+  REDIS_KEY_PREFIX: medimatch
+  CHAT_SESSION_BACKEND: redis
+  CHAT_SESSION_TTL_SECONDS: "1800"
+  RATE_LIMIT_ENABLED: "true"
+  CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+
+x-backend-env-files: &backend-env-files
+  - ./backend/.env
+  - ./.env
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medimatch}
+      POSTGRES_USER: ${POSTGRES_USER:-medimatch_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medimatch_local_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - medimatch_private
+
+  redis:
+    image: redis:7.4-alpine
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - volatile-ttl
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - medimatch_private
+
+  migrate:
+    image: medimatch-backend:local
+    env_file: *backend-env-files
+    environment: *backend-environment
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - medimatch_private
+
+  backend:
+    image: medimatch-backend:local
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file: *backend-env-files
+    environment: *backend-environment
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - huggingface_cache:/home/medimatch/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    networks:
+      - medimatch_private
+
+  frontend:
+    image: medimatch-frontend:local
+    build:
+      context: ./frontend/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${FRONTEND_API_URL:-http://127.0.0.1:8000}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    networks:
+      - medimatch_private
+
+volumes:
+  postgres_data:
+  huggingface_cache:
+
+networks:
+  medimatch_private:
+    driver: bridge

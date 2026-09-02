@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.vinext/
+.wrangler/
+dist/
+outputs/
+work/
+*.log
+.git/
+.gitignore

@@ -2,6 +2,19 @@
 
 React and TypeScript frontend for the MediMatch healthcare navigation service.
 
+## Docker
+
+The production Vinext build is containerized with Node 24, pnpm 11.19.0 and the
+existing Wrangler runtime. Start it together with the backend, PostgreSQL and
+Redis from the repository root:
+
+```powershell
+docker compose up --build
+```
+
+The browser-facing API URL is compiled from `FRONTEND_API_URL` and defaults to
+`http://127.0.0.1:8000` for local Compose use.
+
 ## Current account flow
 
 - Create an account with an email, password, and optional display name.

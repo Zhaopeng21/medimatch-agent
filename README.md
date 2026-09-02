@@ -1,20 +1,42 @@
 # MediMatch
 
 MediMatch is an AI-assisted medical triage and healthcare navigation prototype
-for New Zealand. It is currently a technical demonstration, not a clinical
-diagnostic product.
+for New Zealand. It combines a React/Vinext web client, FastAPI, PostgreSQL,
+Redis, LangGraph, RAG, Groq and Google Maps. It is a technical demonstration,
+not a clinical diagnostic product.
+
+## Docker Compose startup
+
+The complete local stack is defined in `compose.yaml`:
+
+- `postgres`: persistent ordinary business data.
+- `redis`: non-persistent 30-minute AI sessions, locks and rate-limit counters.
+- `migrate`: one-shot Alembic database migration.
+- `backend`: FastAPI with two workers.
+- `frontend`: the production Vinext build served by Wrangler.
+
+Keep real API keys in the ignored root `.env` and authentication/database values
+in the ignored `backend/.env`, then run:
+
+```powershell
+docker compose up --build
+```
+
+Open <http://127.0.0.1:3000>. API docs are available at
+<http://127.0.0.1:8000/docs>. See [Docker Compose operation](docs/docker-compose.md)
+for verification, shutdown and data-lifecycle details.
 
 ## Repository boundaries
 
 ```text
 frontend/                 User interfaces only
-  legacy_streamlit/       Current Streamlit prototype
-  web/                    Future React + TypeScript client
+  legacy_streamlit/       Legacy Streamlit prototype
+  web/                    React + TypeScript client
 
 backend/                  All Python server-side code
-  medimatch/api/          Future FastAPI HTTP routes
+  medimatch/api/          FastAPI HTTP routes
   medimatch/services/     Application business orchestration
-  medimatch/database/     Future persistence layer
+  medimatch/database/     PostgreSQL models and persistence
   medimatch/core/         Configuration and shared backend concerns
   medimatch/ai/           LangGraph, prompts, RAG, and AI tools
   data/                   Runtime and pipeline medicine data
@@ -24,8 +46,8 @@ backend/                  All Python server-side code
 docs/                     Engineering journal and project documentation
 ```
 
-The AI engine is part of the backend. The frontend must access it through the
-future FastAPI HTTP API rather than importing Python AI modules directly.
+The AI engine is part of the backend. The frontend accesses it through FastAPI
+rather than importing Python AI modules directly.
 
 ## Current technology
 
@@ -33,9 +55,11 @@ future FastAPI HTTP API rather than importing Python AI modules directly.
 - LangGraph and LangChain
 - Groq LLM
 - FAISS and Hugging Face embeddings
+- FastAPI and PostgreSQL
+- Redis temporary sessions and rate limiting
+- React, TypeScript and Vinext
+- Docker Compose
 - Streamlit legacy UI
-
-FastAPI, PostgreSQL, and React have not been introduced yet.
 
 ## Local setup
 
@@ -53,10 +77,10 @@ Run the current Streamlit prototype:
 uv run streamlit run ../frontend/legacy_streamlit/app.py
 ```
 
-Run tests:
+Run backend tests:
 
 ```powershell
-uv run python -m unittest discover -s tests -v
+uv run python -m pytest
 ```
 
 Rebuild the NZ medicine catalog when its source data changes:

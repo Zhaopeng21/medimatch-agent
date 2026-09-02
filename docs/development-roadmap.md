@@ -38,7 +38,8 @@ Status: completed on 2026-09-01.
 
 ### 3. Add Redis for temporary sessions and rate limiting
 
-Status: next planned stage.
+Status: completed in code on 2026-09-02. The local Redis service will be
+provisioned and persistence will be disabled in Docker Compose during stage 4.
 
 - Move temporary Agent conversation state from one-process memory to Redis.
 - Retain the 30-minute TTL and non-persistent privacy model.
@@ -46,6 +47,8 @@ Status: next planned stage.
 - Do not move raw medical conversations into PostgreSQL.
 
 ### 4. Add Docker Compose
+
+Status: completed and verified with Docker Desktop on 2026-09-02.
 
 - PostgreSQL.
 - Redis.
