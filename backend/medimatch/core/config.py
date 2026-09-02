@@ -21,4 +21,26 @@ CORS_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+REDIS_KEY_PREFIX = os.getenv("REDIS_KEY_PREFIX", "medimatch")
+CHAT_SESSION_BACKEND = os.getenv("CHAT_SESSION_BACKEND", "memory").strip().lower()
+if CHAT_SESSION_BACKEND not in {"memory", "redis"}:
+    raise RuntimeError("CHAT_SESSION_BACKEND must be 'memory' or 'redis'.")
+CHAT_SESSION_TTL_SECONDS = int(os.getenv("CHAT_SESSION_TTL_SECONDS", "1800"))
+RATE_LIMIT_ENABLED = _env_bool("RATE_LIMIT_ENABLED", False)
+CHAT_RATE_LIMIT_REQUESTS = int(os.getenv("CHAT_RATE_LIMIT_REQUESTS", "10"))
+CHAT_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("CHAT_RATE_LIMIT_WINDOW_SECONDS", "60"))
+LOGIN_RATE_LIMIT_REQUESTS = int(os.getenv("LOGIN_RATE_LIMIT_REQUESTS", "10"))
+LOGIN_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "60"))
+REGISTER_RATE_LIMIT_REQUESTS = int(os.getenv("REGISTER_RATE_LIMIT_REQUESTS", "5"))
+REGISTER_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("REGISTER_RATE_LIMIT_WINDOW_SECONDS", "300"))
 llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)

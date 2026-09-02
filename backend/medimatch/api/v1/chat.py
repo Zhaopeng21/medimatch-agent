@@ -4,9 +4,12 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from medimatch.api.dependencies import get_current_user
+from medimatch.api.rate_limit import enforce_rate_limit
+from medimatch.core.config import CHAT_RATE_LIMIT_REQUESTS, CHAT_RATE_LIMIT_WINDOW_SECONDS
 from medimatch.database.models.user import User
 from medimatch.schemas.chat import ChatRequest, ChatResponse
 from medimatch.services.chat_service import ChatError, ChatService, get_chat_service
+from medimatch.services.rate_limiter import RateLimiter, get_rate_limiter
 
 
 router = APIRouter(
@@ -25,8 +28,16 @@ def send_chat_message(
     response: Response,
     current_user: Annotated[User, Depends(get_current_user)],
     service: Annotated[ChatService, Depends(get_chat_service)],
+    limiter: Annotated[RateLimiter, Depends(get_rate_limiter)],
 ) -> ChatResponse:
     response.headers["Cache-Control"] = "no-store"
+    enforce_rate_limit(
+        limiter,
+        scope="chat",
+        identifier=str(current_user.id),
+        limit=CHAT_RATE_LIMIT_REQUESTS,
+        window_seconds=CHAT_RATE_LIMIT_WINDOW_SECONDS,
+    )
     try:
         return service.send(
             str(current_user.id),

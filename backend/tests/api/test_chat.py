@@ -10,6 +10,7 @@ from medimatch.ai.schemas import PatientContext, TriageDecision
 from medimatch.api.dependencies import get_current_user
 from medimatch.server import app
 from medimatch.services.chat_service import ChatService, get_chat_service
+from medimatch.services.rate_limiter import RateLimitExceededError, get_rate_limiter
 
 
 def fake_reply(state):
@@ -99,6 +100,19 @@ class ChatApiTests(unittest.TestCase):
         self.assertNotIn("credentials", response.text)
         self.assertNotIn("private symptoms", str(logs.output))
         self.assertNotIn("credentials", str(logs.output))
+
+    def test_rate_limit_returns_429_and_retry_after_without_invoking_ai(self):
+        limiter = Mock()
+        limiter.check.side_effect = RateLimitExceededError(37)
+        app.dependency_overrides[get_rate_limiter] = lambda: limiter
+        self.addCleanup(app.dependency_overrides.pop, get_rate_limiter, None)
+
+        response = self.client.post("/api/v1/chat", json={"message": "Hello"})
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers["Retry-After"], "37")
+        self.assertIn("37 seconds", response.json()["detail"])
+        self.runner.assert_not_called()
 
 
 if __name__ == "__main__":

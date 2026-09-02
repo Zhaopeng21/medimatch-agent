@@ -2,10 +2,17 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from medimatch.api.dependencies import get_current_user
+from medimatch.api.rate_limit import enforce_rate_limit, request_source
+from medimatch.core.config import (
+    LOGIN_RATE_LIMIT_REQUESTS,
+    LOGIN_RATE_LIMIT_WINDOW_SECONDS,
+    REGISTER_RATE_LIMIT_REQUESTS,
+    REGISTER_RATE_LIMIT_WINDOW_SECONDS,
+)
 from medimatch.core.security import create_access_token
 from medimatch.database.models.user import User
 from medimatch.database.session import get_db
@@ -28,6 +35,7 @@ from medimatch.services.user_service import (
     register_user,
     update_profile,
 )
+from medimatch.services.rate_limiter import RateLimiter, get_rate_limiter
 
 
 router = APIRouter(
@@ -43,8 +51,17 @@ router = APIRouter(
 )
 def create_user_account(
     payload: UserCreate,
+    request: Request,
     db: Annotated[Session, Depends(get_db)],
+    limiter: Annotated[RateLimiter, Depends(get_rate_limiter)],
 ) -> UserResponse:
+    enforce_rate_limit(
+        limiter,
+        scope="register",
+        identifier=request_source(request),
+        limit=REGISTER_RATE_LIMIT_REQUESTS,
+        window_seconds=REGISTER_RATE_LIMIT_WINDOW_SECONDS,
+    )
     try:
         user = register_user(db, payload)
     except EmailAlreadyRegisteredError as error:
@@ -59,8 +76,17 @@ def create_user_account(
 @router.post("/login", response_model=TokenResponse)
 def login(
     payload: UserLogin,
+    request: Request,
     db: Annotated[Session, Depends(get_db)],
+    limiter: Annotated[RateLimiter, Depends(get_rate_limiter)],
 ) -> TokenResponse:
+    enforce_rate_limit(
+        limiter,
+        scope="login",
+        identifier=request_source(request),
+        limit=LOGIN_RATE_LIMIT_REQUESTS,
+        window_seconds=LOGIN_RATE_LIMIT_WINDOW_SECONDS,
+    )
     user = authenticate_user(db, str(payload.email), payload.password)
     if user is None:
         raise HTTPException(

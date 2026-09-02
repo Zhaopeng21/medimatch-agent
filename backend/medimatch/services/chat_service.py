@@ -166,7 +166,26 @@ class ChatService:
             self._slots.release()
 
 
-chat_service = ChatService()
+def _build_chat_service() -> ChatService:
+    from medimatch.core.config import (
+        CHAT_SESSION_BACKEND,
+        CHAT_SESSION_TTL_SECONDS,
+        REDIS_KEY_PREFIX,
+    )
+
+    if CHAT_SESSION_BACKEND == "redis":
+        from medimatch.core.redis_client import redis_client
+        from medimatch.services.redis_chat_service import RedisChatService
+
+        return RedisChatService(
+            client=redis_client,
+            key_prefix=REDIS_KEY_PREFIX,
+            ttl_seconds=CHAT_SESSION_TTL_SECONDS,
+        )
+    return ChatService(ttl_seconds=CHAT_SESSION_TTL_SECONDS)
+
+
+chat_service = _build_chat_service()
 
 
 def get_chat_service() -> ChatService:

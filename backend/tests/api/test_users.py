@@ -10,6 +10,11 @@ from medimatch.core.security import verify_password
 from medimatch.database.models.user import User
 from medimatch.database.session import Base, get_db
 from medimatch.server import app
+from medimatch.services.rate_limiter import (
+    RateLimitExceededError,
+    RateLimiterUnavailableError,
+    get_rate_limiter,
+)
 
 
 test_engine = create_engine(
@@ -126,6 +131,25 @@ class UserRegistrationTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 422)
 
+    def test_register_rate_limit_rejects_request_before_creating_user(self):
+        class LimitedRegistration:
+            def check(self, **_kwargs):
+                raise RateLimitExceededError(retry_after=42)
+
+        app.dependency_overrides[get_rate_limiter] = lambda: LimitedRegistration()
+        self.addCleanup(app.dependency_overrides.pop, get_rate_limiter, None)
+
+        response = self.client.post(
+            "/api/v1/users/register",
+            json={"email": "limited@example.com", "password": "correct-password"},
+        )
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers["Retry-After"], "42")
+        self.assertIn("wait 42 seconds", response.json()["detail"])
+        with TestSessionLocal() as db:
+            self.assertIsNone(db.scalar(select(User)))
+
     def test_login_returns_bearer_token_for_valid_credentials(self):
         self.client.post(
             "/api/v1/users/register",
@@ -172,6 +196,42 @@ class UserRegistrationTests(unittest.TestCase):
             {"detail": "Incorrect email or password."},
         )
         self.assertEqual(response.headers["WWW-Authenticate"], "Bearer")
+
+    def test_login_rate_limit_rejects_request_before_authentication(self):
+        class LimitedLogin:
+            def check(self, **_kwargs):
+                raise RateLimitExceededError(retry_after=17)
+
+        app.dependency_overrides[get_rate_limiter] = lambda: LimitedLogin()
+        self.addCleanup(app.dependency_overrides.pop, get_rate_limiter, None)
+
+        response = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "unknown@example.com", "password": "wrong-password"},
+        )
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers["Retry-After"], "17")
+        self.assertIn("wait 17 seconds", response.json()["detail"])
+
+    def test_auth_endpoint_reports_unavailable_request_protection_safely(self):
+        class UnavailableLimiter:
+            def check(self, **_kwargs):
+                raise RateLimiterUnavailableError
+
+        app.dependency_overrides[get_rate_limiter] = lambda: UnavailableLimiter()
+        self.addCleanup(app.dependency_overrides.pop, get_rate_limiter, None)
+
+        response = self.client.post(
+            "/api/v1/users/login",
+            json={"email": "unknown@example.com", "password": "wrong-password"},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.json(),
+            {"detail": "Request protection is temporarily unavailable. Please try again shortly."},
+        )
 
     def test_me_returns_current_user_for_valid_token(self):
         self.client.post(
