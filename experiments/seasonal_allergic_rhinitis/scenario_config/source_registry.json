@@ -1,0 +1,92 @@
+{
+  "scenario": "seasonal_allergic_rhinitis",
+  "retrieved_at_timezone": "Pacific/Auckland",
+  "sources": [
+    {
+      "document_id": "healthify-hay-fever",
+      "title": "Hay fever | Ihu pāwera",
+      "publisher": "Healthify He Puna Waiora",
+      "document_type": "health_guidance",
+      "format": "html",
+      "url": "https://healthify.nz/health-a-z/h/hay-fever",
+      "document_date": "2025-03-28",
+      "date_basis": "page_reviewed_date",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": ""
+    },
+    {
+      "document_id": "healthify-cetirizine",
+      "title": "Cetirizine",
+      "publisher": "Healthify He Puna Waiora",
+      "document_type": "consumer_health_guidance",
+      "format": "html",
+      "url": "https://healthify.nz/medicines-a-z/c/cetirizine",
+      "document_date": "2025-05-19",
+      "date_basis": "page_reviewed_date",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "cetirizine"
+    },
+    {
+      "document_id": "medsafe-zista-datasheet",
+      "title": "Zista 10 mg tablets New Zealand Data Sheet",
+      "publisher": "Medsafe (published for Teva Pharma New Zealand Limited)",
+      "document_type": "data_sheet",
+      "format": "pdf",
+      "url": "https://www.medsafe.govt.nz/profs/Datasheet/z/Zistatab.pdf",
+      "document_date": "2018-06-05",
+      "date_basis": "date_of_revision_in_document",
+      "version": "1.1",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "cetirizine"
+    },
+    {
+      "document_id": "medsafe-razene-cmi",
+      "title": "Razene cetirizine hydrochloride 10 mg Consumer Medicine Information",
+      "publisher": "Medsafe (published for Viatris Ltd)",
+      "document_type": "cmi",
+      "format": "pdf",
+      "url": "https://www.medsafe.govt.nz/consumers/cmi/r/Razene.pdf",
+      "document_date": "2023-02-03",
+      "date_basis": "date_of_preparation_in_document",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "cetirizine"
+    },
+    {
+      "document_id": "medsafe-loratabs-datasheet",
+      "title": "Lora-Tabs Allergy & Hayfever 10 mg New Zealand Data Sheet",
+      "publisher": "Medsafe (published for Arrotex Pharmaceuticals NZ Limited)",
+      "document_type": "data_sheet",
+      "format": "pdf",
+      "url": "https://www.medsafe.govt.nz/profs/datasheet/l/LoratabsAllergyAndHayfevertab.pdf",
+      "document_date": "2024-11-05",
+      "date_basis": "date_of_revision_in_document",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "loratadine"
+    },
+    {
+      "document_id": "medsafe-loratabs-cmi",
+      "title": "Lora-Tabs Allergy & Hayfever Consumer Medicine Information",
+      "publisher": "Medsafe (published for Arrotex Pharmaceuticals NZ Limited)",
+      "document_type": "cmi",
+      "format": "pdf",
+      "url": "https://www.medsafe.govt.nz/consumers/cmi/l/LoraTabsAllergyAndHayfever.pdf",
+      "document_date": "unknown",
+      "date_basis": "not_confirmed_before_retrieval",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "loratadine"
+    },
+    {
+      "document_id": "medsafe-classification-snapshot",
+      "title": "New Zealand Database of Medicine Classifications snapshot",
+      "publisher": "Medsafe",
+      "document_type": "classification",
+      "format": "local_html",
+      "url": "https://www.medsafe.govt.nz/profs/class/classintro.asp",
+      "local_path": "data/pipeline/sources/medsafe_classification_2026-08.html",
+      "document_date": "2026-08-24",
+      "date_basis": "database_updated_date_shown_online",
+      "topic": "seasonal_allergic_rhinitis",
+      "medicine": "cetirizine|loratadine"
+    }
+  ]
+}

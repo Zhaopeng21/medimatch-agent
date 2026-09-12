@@ -1,0 +1,31 @@
+{
+  "purpose": "Portfolio/demo medicine-condition RAG; not clinical validation",
+  "relationship_count": 8191,
+  "indexed_document_count": 8191,
+  "unique_medicine_count": 3630,
+  "unique_condition_count": 797,
+  "excluded_relationship_count": 395,
+  "repaired_relationship_count": 433,
+  "excluded_unique_condition_count": 39,
+  "total_unique_review_evidence": 208754,
+  "index_path": "data/demo_medicine_rag/faiss_index",
+  "frontend_catalog_path": "data/demo_medicine_rag/frontend_medicine_catalog.json",
+  "condition_exclusions_path": "data/demo_medicine_rag/excluded_condition_labels.json",
+  "embedding_model_path": "data/models/all-MiniLM-L6-v2",
+  "input_files": [
+    {
+      "path": "data/external/uci_drugs_com/cleaned/medicine_condition_pairs.csv",
+      "sha256": "480bcf036df03a908a06f135252d90c26b87fb4e4e0ba0906ee8fc8efb4952dd"
+    },
+    {
+      "path": "data/external/uci_drugs_com/cleaned/medicine_condition_review.csv",
+      "sha256": "c2a2c72fcd8de0e435eb70e24b96813e9de246b253a4900fab6f64f1f84bb3cd"
+    }
+  ],
+  "invariants": {
+    "compact_pairs_equal_review_summary_pairs": true,
+    "one_index_document_per_cleaned_relationship": true,
+    "frontend_catalog_uses_only_indexed_medicines": true,
+    "clinical_verified": false
+  }
+}

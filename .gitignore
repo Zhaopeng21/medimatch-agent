@@ -16,6 +16,25 @@ wheels/
 # Generated historical indexes
 backend/data/archive/
 
+# Downloaded third-party datasets and generated translations
+backend/data/external/**/raw/
+backend/data/external/**/*.zip
+backend/data/external/**/translated/
+backend/data/external/**/cleaned/
+backend/data/external/**/processed/
+
+# Rebuilt locally from source_registry.json; may contain sponsor-published medicine text.
+backend/data/allergic_rhinitis_faiss_candidate/
+backend/data/models/
+backend/data/demo_medicine_rag/faiss_index/
+backend/data/medicine_rag_v1_candidate/
+
+# Archived experiments keep code and small manifests in Git, but their
+# downloaded documents and generated indexes remain local.
+experiments/**/raw/
+experiments/**/processed/
+experiments/**/indexes/
+
 # React build artifacts
 node_modules/
 frontend/web/dist/

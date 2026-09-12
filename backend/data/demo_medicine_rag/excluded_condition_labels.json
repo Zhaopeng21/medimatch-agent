@@ -1,0 +1,2372 @@
+[
+  {
+    "pair_id": "5430c054abd7237a6056",
+    "medicine": "Dermal filler",
+    "condition": "acial Lipoatrophy",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "3b699d6906dd755a7f06",
+    "medicine": "AbobotulinumtoxinA",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f86fef1eca6e5cfbc158",
+    "medicine": "Botox",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1a48473dfc360eb23b23",
+    "medicine": "Botox Cosmetic",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "fa17ab6c498aea8982b5",
+    "medicine": "Dermal filler",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "27ff308805149f3fea40",
+    "medicine": "Dysport",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "3839b60294e006344cdb",
+    "medicine": "Juvederm Voluma XC",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "d3e73ace166d61a0278c",
+    "medicine": "OnabotulinumtoxinA",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "07e2bd7140fb00ee1527",
+    "medicine": "Tazarotene",
+    "condition": "acial Wrinkles",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b4ca0f1c92053b22a37a",
+    "medicine": "BeneFix",
+    "condition": "actor IX Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "51e4da6700d5c95bd9c9",
+    "medicine": "Coagulation factor ix",
+    "condition": "actor IX Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "aa150a7d02fcce31ba64",
+    "medicine": "Cyklokapron",
+    "condition": "actor IX Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1965bbdcd36f12ff6c2b",
+    "medicine": "Tranexamic acid",
+    "condition": "actor IX Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6dc944d5c72398a7178d",
+    "medicine": "Cyproheptadine",
+    "condition": "ailure to Thrive",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0ecc0602bb32701e26a4",
+    "medicine": "Arcalyst",
+    "condition": "amilial Cold Autoinflammatory Syndrome",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6599adb4921fffc718b9",
+    "medicine": "Rilonacept",
+    "condition": "amilial Cold Autoinflammatory Syndrome",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "dcb5ccfeae222718eb4f",
+    "medicine": "Colchicine",
+    "condition": "amilial Mediterranean Feve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f09137a29bba33e98c7b",
+    "medicine": "Colcrys",
+    "condition": "amilial Mediterranean Feve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e642dffe541491c5e666",
+    "medicine": "Adderall",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0ca9edb8d473fac36828",
+    "medicine": "Amantadine",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0e836eb2c02968b1606a",
+    "medicine": "Amphetamine / dextroamphetamine",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "907b14733d258a0fc05e",
+    "medicine": "Concerta",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "7d090bacccf1b2b2f6de",
+    "medicine": "Dextroamphetamine",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "bab9388a0fe29487b367",
+    "medicine": "Methylphenidate",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "38e7ea7d2859b3cf64b7",
+    "medicine": "Modafinil",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "a84fb4bf05d052634205",
+    "medicine": "Provigil",
+    "condition": "atigue",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "dbc1da44464f160a93d0",
+    "medicine": "Corticotropin",
+    "condition": "cal Segmental Glomerulosclerosis",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "de4f3226e11c657f44c8",
+    "medicine": "Rituxan",
+    "condition": "cal Segmental Glomerulosclerosis",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f85935ee57a2e1d1fc77",
+    "medicine": "Rituximab",
+    "condition": "cal Segmental Glomerulosclerosis",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "8e4954e4ba3f38060d98",
+    "medicine": "Clomid",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "3b977f00bc0e64ecb6a6",
+    "medicine": "Clomiphene",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "168848ceee1234d5a9df",
+    "medicine": "Femara",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "3da32fe9fd6a4fb4774f",
+    "medicine": "Glucophage",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "dde8eeaefedd0a8801b8",
+    "medicine": "Letrozole",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "5903ca82ba8bfeb331b8",
+    "medicine": "Leuprolide",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "da05285ee49367f4641c",
+    "medicine": "Lupron",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "21ee6ece530d0b146c03",
+    "medicine": "Metformin",
+    "condition": "emale Infertility",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b8df587475df2b99a6a7",
+    "medicine": "Acetaminophen",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0ad9699c32971c349aa9",
+    "medicine": "Advil",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "9b77809fe3c4dbe3db74",
+    "medicine": "Advil Liqui-Gels",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6bd5baf19542fe65a348",
+    "medicine": "Aspirin",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "897289b29305acfe2ec2",
+    "medicine": "Children's Motrin",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6194231a6acdfe8d21fa",
+    "medicine": "Ibuprofen",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "5bf32481bf5120056085",
+    "medicine": "Tylenol",
+    "condition": "eve",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "a2b2991d87d1fb101b23",
+    "medicine": "Amlodipine / valsartan",
+    "condition": "ge (amlodipine / valsartan)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "7dca3699c74b455fb00c",
+    "medicine": "Amlodipine / hydrochlorothiazide / valsartan",
+    "condition": "ge HCT (amlodipine / hydrochlorothiazide / valsartan)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1a2e7e1442be51d1879f",
+    "medicine": "Danazol",
+    "condition": "ibrocystic Breast Disease",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "5586942b4ca86cae5c53",
+    "medicine": "Danocrine",
+    "condition": "ibrocystic Breast Disease",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "442269fa90751a7984a8",
+    "medicine": "Amitriptyline",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "c75b02e58a4115f91125",
+    "medicine": "Amrix",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "3d4a33640424b297b416",
+    "medicine": "Armodafinil",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b94391dd4f207020629b",
+    "medicine": "Cesamet",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e8dff74e6fe98650c7d8",
+    "medicine": "Cyclobenzaprine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "35aa1a515c6cd9e3748c",
+    "medicine": "Cymbalta",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "c07b15536836379c8c6c",
+    "medicine": "Desvenlafaxine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f0d4a85feddd97828fae",
+    "medicine": "Desyrel",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "270dae8d463da4db0498",
+    "medicine": "Duloxetine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b8f32e3df51e44b91d77",
+    "medicine": "Effexor",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6d640a1e15a899d6798a",
+    "medicine": "Effexor XR",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "c961ea14bb4c2d5eb28f",
+    "medicine": "Elavil",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f3ae004a78f33ad177ed",
+    "medicine": "Escitalopram",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e7db4ddaf45a96cda2b3",
+    "medicine": "Flexeril",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "448146cedf45ac47f2a1",
+    "medicine": "Fluoxetine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "2817869dcdf0249019b8",
+    "medicine": "Gabapentin",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "4c483c83e47f79bd934e",
+    "medicine": "Glucosamine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0a75dac96fd143c0750f",
+    "medicine": "Gralise",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "cf764ad88b49ef4c770b",
+    "medicine": "Guaifenesin",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "dcc2d99668c084c0659a",
+    "medicine": "Lexapro",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "9328c4325e02a41c2752",
+    "medicine": "Lyrica",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "7e2e5ca8704a2d377490",
+    "medicine": "Meloxicam",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f5ba88bde461da76d94d",
+    "medicine": "Metaxalone",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "af7c1033f07c84384bcc",
+    "medicine": "Milnacipran",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1d75c099069196db2081",
+    "medicine": "Mobic",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1b57fb158b984e63e87c",
+    "medicine": "Mucinex",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b62a3ce5885035925851",
+    "medicine": "Nabilone",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "18622afda8da50dbb134",
+    "medicine": "Naltrexone",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "08479f8264e5b0790944",
+    "medicine": "Neurontin",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1b9978307a7aacf2bcdc",
+    "medicine": "Nuvigil",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "102556d57d709e96d84a",
+    "medicine": "Prednisone",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "c4bf75e96b80632e063c",
+    "medicine": "Pregabalin",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "5362079b4497f5812185",
+    "medicine": "Pristiq",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "42c8bda3c42a93f120a9",
+    "medicine": "Prozac",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "96e42f97b3da3ce933f2",
+    "medicine": "Savella",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "81477526ea597ac680c5",
+    "medicine": "Skelaxin",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "82104bc09f1be5ee3c82",
+    "medicine": "Sodium oxybate",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "254a02810a745f655e6b",
+    "medicine": "Sterapred DS",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6d90b71c1c0641bc1fb1",
+    "medicine": "Topamax",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "54d49b0b7ef87ef072b7",
+    "medicine": "Topiramate",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6b0e9dc72733b3c8073a",
+    "medicine": "Tramadol",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "4c779e77922078e74e14",
+    "medicine": "Trazodone",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "4b5c22c1e70ad35d0676",
+    "medicine": "Ultram",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "11c127a346a6740868e0",
+    "medicine": "Ultram ER",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "64344a680bd23b74bbd5",
+    "medicine": "Venlafaxine",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "04ff77dc41217e0adbcf",
+    "medicine": "Xyrem",
+    "condition": "ibromyalgia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "2294d3ac254c4bc209c4",
+    "medicine": "Deplin",
+    "condition": "lic Acid Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "87e19bd3d279acc80b22",
+    "medicine": "Folic acid",
+    "condition": "lic Acid Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "fc7ed2b7fef667b8125d",
+    "medicine": "L-methylfolate",
+    "condition": "lic Acid Deficiency",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "7a41e1ccad4f9d0d6141",
+    "medicine": "Follicle stimulating hormone",
+    "condition": "llicle Stimulation",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e1bc3d6111884e82538a",
+    "medicine": "Gonal-f",
+    "condition": "llicle Stimulation",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "b8cc6223e09e9d71d83e",
+    "medicine": "Menopur",
+    "condition": "llicle Stimulation",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "ec972952da0f711a0b29",
+    "medicine": "Menotropins",
+    "condition": "llicle Stimulation",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "37048ad31e2d182e4dbd",
+    "medicine": "Clarithromycin",
+    "condition": "llicular Lymphoma",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1179627c7890f6b505a4",
+    "medicine": "Amitriptyline",
+    "condition": "m Pain Disorde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e5f24ab96f36bb63fd28",
+    "medicine": "Milnacipran",
+    "condition": "m Pain Disorde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "983e9a3de3711bc59558",
+    "medicine": "Venlafaxine",
+    "condition": "m Pain Disorde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6c61f730909e02718b1a",
+    "medicine": "Propranolol",
+    "condition": "mance Anxiety",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "9e4a998286d625f27859",
+    "medicine": "Bevacizumab",
+    "condition": "me",
+    "reason": "too_short_to_interpret"
+  },
+  {
+    "pair_id": "a37bbe3e0ca5823a6cf5",
+    "medicine": "Temozolomide",
+    "condition": "me",
+    "reason": "too_short_to_interpret"
+  },
+  {
+    "pair_id": "4b29f8e43bf120ee472c",
+    "medicine": "Metformin / pioglitazone",
+    "condition": "min / pioglitazone)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "89263ada654d0736e4dc",
+    "medicine": "Metformin / rosiglitazone",
+    "condition": "min / rosiglitazone)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f0e333e42f0ba4450a17",
+    "medicine": "Metformin / saxagliptin",
+    "condition": "min / saxagliptin)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "dffabbab92c9d528c481",
+    "medicine": "Metformin / sitagliptin",
+    "condition": "min / sitagliptin)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f8c232e5ea6273cfe597",
+    "medicine": "Alogliptin / metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "578f575748579549be15",
+    "medicine": "Dapagliflozin / metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "1c387c1bc8730c79f44e",
+    "medicine": "Empagliflozin / metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "108bd29ccc625e26d97d",
+    "medicine": "Glyburide / metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "d6abd338c8ad37c044c1",
+    "medicine": "Linagliptin / metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "0cd3ed0854f004f606d7",
+    "medicine": "Metformin",
+    "condition": "min)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "bfc02fc547f0a4498480",
+    "medicine": "Dapsone",
+    "condition": "mis",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "a23c948d74a9cca193e6",
+    "medicine": "Formoterol",
+    "condition": "mist (",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "00926b767cb0f72cc806",
+    "medicine": "Formoterol / mometasone",
+    "condition": "moterol / mometasone)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "ef00b89e0723e4235182",
+    "medicine": "Arformoterol",
+    "condition": "moterol)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "efd4d80ab10ff285380c",
+    "medicine": "Budesonide / formoterol",
+    "condition": "moterol)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "a7ce651b1fd0851832d8",
+    "medicine": "Formoterol",
+    "condition": "moterol)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "fd5df0131bf378d02d37",
+    "medicine": "Phenylephrine",
+    "condition": "mulation) (phenylephrine)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "6aa6e9dbdfe76689ed14",
+    "medicine": "Acetaminophen / butalbital / caffeine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9342edaf984d84773b40",
+    "medicine": "Acetaminophen / hydrocodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b78a4bb8acfeba81b563",
+    "medicine": "Acetaminophen / oxycodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5e29c0a79669b7870d77",
+    "medicine": "Acetaminophen / phenylephrine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8986aa643d1dcde2ce87",
+    "medicine": "Acetaminophen / propoxyphene",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "82cd1f6dae4b3aa3efa4",
+    "medicine": "Acetaminophen / tramadol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "fe03467f401c44d59848",
+    "medicine": "Acyclovir",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "06a6ecdd7f32751c9a0e",
+    "medicine": "Adalimumab",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "942c7f24af77746f25d6",
+    "medicine": "Adenosine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "01c7b32e49849295aff6",
+    "medicine": "Alfuzosin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5cc48ac8a7c9b2726f7e",
+    "medicine": "Alprazolam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1846d12ed732999f0a73",
+    "medicine": "Amikacin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e6b80c6ace6f4fa1cfb9",
+    "medicine": "Amitriptyline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a545a62322572f6ff7ba",
+    "medicine": "Amitriptyline / chlordiazepoxide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a0648fab0cf6b5fba634",
+    "medicine": "Amlodipine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9093136dafda24f2e591",
+    "medicine": "Amlodipine / benazepril",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9570191357103e69c257",
+    "medicine": "Amoxicillin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7ef495a63436bd3e920a",
+    "medicine": "Amoxicillin / clavulanate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "47c83554491a219e84d0",
+    "medicine": "Amphetamine / dextroamphetamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b4f6242bea4c6334457f",
+    "medicine": "Apixaban",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ce76e26c41f143424205",
+    "medicine": "Apremilast",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d1ef01a38fefa4d7daec",
+    "medicine": "Aripiprazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "cfddaa2b3ec58af0c531",
+    "medicine": "Armodafinil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "73c8d370903cb00f2d17",
+    "medicine": "Asenapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2c89e1a4d420a002c711",
+    "medicine": "Aspirin / butalbital / caffeine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9e398065ffe0549cfb11",
+    "medicine": "Atenolol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "fa6c150536ad09f4d8e7",
+    "medicine": "Atropine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ec8c952454814dcff27e",
+    "medicine": "Azelastine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "00c961937c24ef031ac5",
+    "medicine": "Azithromycin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "dff345752a8ddf9f8345",
+    "medicine": "Bacitracin / neomycin / polymyxin b",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "44356528506521df4fa4",
+    "medicine": "Baclofen",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "600d4dbda6e570fbbb6b",
+    "medicine": "Balsalazide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8b53952401f4dcf24308",
+    "medicine": "Benzoyl peroxide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0e7db40688dc454b71f2",
+    "medicine": "Betamethasone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f416c2d3f202ff099756",
+    "medicine": "Bethanechol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "aeeb4374358c2962e9cf",
+    "medicine": "Biotin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2597794308abec021917",
+    "medicine": "Brexpiprazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "68aabf4db758f1f8b00c",
+    "medicine": "Brimonidine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b9de3217571185520512",
+    "medicine": "Buprenorphine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c8cf55bb6a20bb1a6965",
+    "medicine": "Buprenorphine / naloxone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "66cecfe922c0f04a1348",
+    "medicine": "Bupropion",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "fd99f83f9ef31c57153d",
+    "medicine": "Buspirone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "dffd89d3414319d5072b",
+    "medicine": "Camphor / menthol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "63d7d712723339b5e28d",
+    "medicine": "Capsaicin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4d1d2fda9e8ff054e1a6",
+    "medicine": "Carbamazepine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "574b0899981040400748",
+    "medicine": "Carisoprodol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "cd30adce53fe30aafdb3",
+    "medicine": "Carvedilol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5d5e84a7bf0ba952cff6",
+    "medicine": "Celecoxib",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b964a6df532e434ddb24",
+    "medicine": "Cetirizine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c11d66cfb9c83002197f",
+    "medicine": "Chlorpheniramine / hydrocodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3cfc71a78675eaaeebbc",
+    "medicine": "Cholestyramine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7b35171eb36613ef2545",
+    "medicine": "Ciprofloxacin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "285346019b9decf88ffd",
+    "medicine": "Citalopram",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5843878ffde4763a2e2e",
+    "medicine": "Clarithromycin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e51ed5491b779bcbee76",
+    "medicine": "Clindamycin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "fb62ee695682ddd082ee",
+    "medicine": "Clobetasol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "572bc9b48cdd42ce3fcc",
+    "medicine": "Clomipramine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "35b94bc193b8c2348b2e",
+    "medicine": "Clonazepam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4d3fcf4c433359c604f6",
+    "medicine": "Clozapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7869d17299b6848de8bc",
+    "medicine": "Creatine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1cf4d204bd950ecadd59",
+    "medicine": "Cyclobenzaprine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "99372f6ba846d658d48d",
+    "medicine": "Cyproheptadine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3e5ef9b7db98806f38fc",
+    "medicine": "Dasatinib",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d89aedef95afd4015e86",
+    "medicine": "Dermal filler",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0776c3d9ed6fc14aa908",
+    "medicine": "Desmopressin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ded35a2e7faf40b3ab3d",
+    "medicine": "Desvenlafaxine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d00e9932214863dd82c3",
+    "medicine": "Dexamethasone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5217ba86df592c8e201e",
+    "medicine": "Diazepam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2e1ff785ef9ad3149df2",
+    "medicine": "Diclofenac",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "21111cd94c40ef757462",
+    "medicine": "Diethylpropion",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "65f9f591e2b42f2100b4",
+    "medicine": "Diltiazem",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d82cf33ed654a80646a5",
+    "medicine": "Dimenhydrinate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e8f20eb9d0a6196d73f5",
+    "medicine": "Dimethyl sulfoxide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "cd7cdf28dd04369253f8",
+    "medicine": "Divalproex sodium",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "94c9f144a00e4676ef96",
+    "medicine": "Dobutamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "bfe65f6a4272aade6273",
+    "medicine": "Doxazosin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "658f5bed166dc48c0e3c",
+    "medicine": "Doxepin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "bf01b62f067190927f10",
+    "medicine": "Doxycycline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "16e46a4cb4aad7451642",
+    "medicine": "Doxylamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "bc3c8705629b7e760799",
+    "medicine": "Duloxetine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "08aaa81d3a9c841f5bff",
+    "medicine": "Efavirenz / emtricitabine / tenofovir",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "44411129d31c9d42e147",
+    "medicine": "Electrolyte replacement solutions",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8e9ee00ce2a35aa3e564",
+    "medicine": "Escitalopram",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9c7cd0046fc203d50c0b",
+    "medicine": "Esomeprazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "db1df1e822ec097dafa1",
+    "medicine": "Esterified estrogens",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "80a0235a78baf95ddf99",
+    "medicine": "Estradiol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2fefdb1a3f0a1af73481",
+    "medicine": "Etanercept",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d30605c961fcd02cc225",
+    "medicine": "Ethinyl estradiol / etonogestrel",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5722a5a9441ef43ad3ed",
+    "medicine": "Ethinyl estradiol / levonorgestrel",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7cdd5afaa450d8469e60",
+    "medicine": "Ethinyl estradiol / norethindrone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f0dc534d0fbdf2cac144",
+    "medicine": "Ethinyl estradiol / norgestimate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "febb7c4c595cf1907b0c",
+    "medicine": "Ethinyl estradiol / norgestrel",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "fa899eaaebb6a42f1776",
+    "medicine": "Exenatide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ac81c9a89efcf2aec916",
+    "medicine": "Famotidine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "149e854708ee4ccc132a",
+    "medicine": "Fenofibrate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d701c929c48fd1ecbe8d",
+    "medicine": "Fentanyl",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "47048a798f3a3cc48273",
+    "medicine": "Fexofenadine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1bfcea69b59d1700c808",
+    "medicine": "Fexofenadine / pseudoephedrine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9269b5bc8a0358c8b4fe",
+    "medicine": "Flavoxate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "31c400ebc4292b5fc18d",
+    "medicine": "Fluoxetine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "34df747ed5c3db791ade",
+    "medicine": "Fluoxetine / olanzapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c3903feceea68b1eec80",
+    "medicine": "Fluphenazine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6786d26b79613769397d",
+    "medicine": "Fluticasone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f3613a93061a6368fb86",
+    "medicine": "Fluvoxamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "82ab21e1cf8d883e9591",
+    "medicine": "Gabapentin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b026f571da1e6aa586a6",
+    "medicine": "Gabapentin enacarbil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8e0e47fe2f8331f02a93",
+    "medicine": "Gatifloxacin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4053f132db38c7f99e1d",
+    "medicine": "Gentian violet",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "01cd1916fede814661dc",
+    "medicine": "Glipizide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b3485ee578903e47b5d9",
+    "medicine": "Guaifenesin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f68fd397db062f13ae1b",
+    "medicine": "Guaifenesin / pseudoephedrine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ce3b283e9de65d3bb361",
+    "medicine": "Haloperidol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6e4f2b7459172d626682",
+    "medicine": "Histrelin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "56cf8f9da87270bff72c",
+    "medicine": "Hydrochlorothiazide / losartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4aac28465cd56df2beda",
+    "medicine": "Hydrochlorothiazide / olmesartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "86bd0db5ecf4496dca4c",
+    "medicine": "Hydrochlorothiazide / telmisartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "22e439968e2bb65515c1",
+    "medicine": "Hydrochlorothiazide / triamterene",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f2fffc227063df15d0c3",
+    "medicine": "Hydrocodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4a32244481193b8137e3",
+    "medicine": "Hydrocortisone / neomycin / polymyxin b",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b53a663d6fd0d9ba5d01",
+    "medicine": "Hydromorphone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6140c2d7b15f379f4fae",
+    "medicine": "Hydroxychloroquine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2369f505a2ad682ef36b",
+    "medicine": "Hydroxyurea",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "11dceaf57f93cde8dd1b",
+    "medicine": "Hydroxyzine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c7f71a1b819194bd838a",
+    "medicine": "Ibuprofen",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1e653f6c81dc8652e309",
+    "medicine": "Indapamide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d2b14beb66730d58bc00",
+    "medicine": "Indomethacin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c2c3ef6b3e0c6518fb3b",
+    "medicine": "Irbesartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8524318c2cd6fc1d6ddc",
+    "medicine": "Isotretinoin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d9ad2f76c8271a1b7e29",
+    "medicine": "Itraconazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "db7efd7f18fc31521fc4",
+    "medicine": "Ketamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f4d326a3eb489a384d57",
+    "medicine": "Ketoconazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f9daa8d121a94e443ab5",
+    "medicine": "Lactulose",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "8dce5ba4c7d23534d76e",
+    "medicine": "Lamotrigine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d4166c9330b603bfa58a",
+    "medicine": "Levetiracetam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "dbcc6f57b628de541cbd",
+    "medicine": "Levocetirizine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9a42f53dce83e83482a3",
+    "medicine": "Levofloxacin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ca75dd83aae9ec019c5e",
+    "medicine": "Levonorgestrel",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0d9c28f3743f19947340",
+    "medicine": "Levothyroxine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "51224f940fd2e7311e61",
+    "medicine": "Lidocaine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7ddba684b616a47886a6",
+    "medicine": "Liraglutide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9f5573c6e1c41dbdcec1",
+    "medicine": "Lisdexamfetamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b2eb733592d9aae2dd81",
+    "medicine": "Lisinopril",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "828a772bcd76f4321972",
+    "medicine": "Lithium",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4b8d29bcf372fdf9140b",
+    "medicine": "Loratadine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "79813962341991207849",
+    "medicine": "Lorazepam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "62d2f3d032912350aa1f",
+    "medicine": "Losartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d59f27a79b5a2b684e9e",
+    "medicine": "Loxapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f4ad043e6b92b2f49716",
+    "medicine": "Lurasidone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ee8b17e29a13451b41bf",
+    "medicine": "Magnesium citrate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "846a5ac4488d1b1b2475",
+    "medicine": "Magnesium oxide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9227b7f60d09bdb2814e",
+    "medicine": "Magnesium sulfate / potassium sulfate / sodium sulfate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "064674985e04396780fd",
+    "medicine": "Meclizine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ca5fe81f55f26e6fc2f2",
+    "medicine": "Medroxyprogesterone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e0c043674c24212d7b82",
+    "medicine": "Mefenamic acid",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e5cc00ae0317f7b20bc8",
+    "medicine": "Melatonin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d0153a528d4fb5d6c593",
+    "medicine": "Meloxicam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "24a0f5a0aa5f081552c3",
+    "medicine": "Memantine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ae05ec89bc9f595b3514",
+    "medicine": "Methadone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3b96728d7cca237da8de",
+    "medicine": "Methocarbamol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6d2c1b066ef8f4a52f14",
+    "medicine": "Methscopolamine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e1b3278a70e7ee4b6ef0",
+    "medicine": "Methylphenidate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "72793cb987b3f6d365a1",
+    "medicine": "Methylprednisolone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "111c7af2cc02a9da1a65",
+    "medicine": "Metoclopramide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2a3fa1d99d62a3077cdc",
+    "medicine": "Metoprolol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4387e218bfe6537781f7",
+    "medicine": "Metronidazole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b46c1e8201f717e03d7e",
+    "medicine": "Milk thistle",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "563186d9a2b7b064ec3e",
+    "medicine": "Minocycline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "dbb7b39aa21bc18463d1",
+    "medicine": "Minoxidil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e60710f7558b9a207c8e",
+    "medicine": "Mirtazapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "29dbf2aaf44a91a94fe1",
+    "medicine": "Misoprostol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "acdc5509570156751d67",
+    "medicine": "Modafinil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0fdb66166987b835cbe7",
+    "medicine": "Mometasone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "94f97f1590d11b822f3a",
+    "medicine": "Morphine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "eee8d22db34d722f04a0",
+    "medicine": "Multivitamin with iron",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5b0cc3f3e606f5ec40e7",
+    "medicine": "Mupirocin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "90c979607a7cca8cfb53",
+    "medicine": "Nabumetone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ebc05dc017a3d17cd069",
+    "medicine": "Naproxen",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5e3d5e556fa56b2053a0",
+    "medicine": "Nebivolol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0f5adb629e705faeba86",
+    "medicine": "Nicotine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5ab21908a0c4323713c5",
+    "medicine": "Nifedipine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "66ec02026772b9bed49a",
+    "medicine": "Nitrofurantoin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b3779e9642ef544d3443",
+    "medicine": "Norethindrone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7cec5d2c102af892deb2",
+    "medicine": "Nortriptyline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e1993b1a8d95e7fac951",
+    "medicine": "Nystatin / triamcinolone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "99b0739215a2fa62f49b",
+    "medicine": "Olanzapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4a6de6b082b78583ac0c",
+    "medicine": "Olmesartan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e8a1d935f08b3415b557",
+    "medicine": "Olodaterol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "58d2c2f830cf4c6481d2",
+    "medicine": "Ondansetron",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "140bb014a011ced2b4d6",
+    "medicine": "Opium",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6d9cb0803ed541c8526c",
+    "medicine": "Orlistat",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6daf7260e0781f78b57c",
+    "medicine": "Oxcarbazepine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "02620b39ef1681184077",
+    "medicine": "Oxybutynin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e3e996976ce6a515e4ca",
+    "medicine": "Oxycodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1de2d10a2919fa8052d9",
+    "medicine": "Paroxetine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "54bd36b8b3a309b21ce5",
+    "medicine": "Penicillin v potassium",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "68816500973c195f787b",
+    "medicine": "Phenazopyridine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c994eabdce9c57c583d8",
+    "medicine": "Phendimetrazine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "6e3a5f854217bfa34a94",
+    "medicine": "Phentermine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "9855925d71cb9ad63332",
+    "medicine": "Phenytoin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3258d59f16e36b72bd04",
+    "medicine": "Polyethylene glycol 3350 with electrolytes",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0a773f9c653fca12f3be",
+    "medicine": "Pramipexole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7b1f7728167630eb9de9",
+    "medicine": "Prednisone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "756dea44510e4146c8da",
+    "medicine": "Pregabalin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "06daa1cc2e5009cbadc0",
+    "medicine": "Promethazine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "45ea91c27ae8aab9177c",
+    "medicine": "Propafenone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "12acf048c8ee395971da",
+    "medicine": "Propofol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "76d1dcdeb48462b64cf1",
+    "medicine": "Propranolol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "e1d39575b51bab83f8d9",
+    "medicine": "Pseudoephedrine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1a24dc12b301f051b110",
+    "medicine": "Pyridostigmine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ed1d27149df5f864949f",
+    "medicine": "Quazepam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f597530c6fd0e7f124dd",
+    "medicine": "Quetiapine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ba9888fffba1eb9ac424",
+    "medicine": "Ranitidine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "24a2f088df1c3bdab182",
+    "medicine": "Regadenoson",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "33d4f72104e9610ef441",
+    "medicine": "Risperidone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1e13680b966ffa0e987c",
+    "medicine": "Rizatriptan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a58a0891e59734ebe070",
+    "medicine": "Ropinirole",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5dad788c8e3cbdb66a0e",
+    "medicine": "Rosuvastatin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7f7339af4c3ec80e5570",
+    "medicine": "S-adenosylmethionine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f12678d6f99f290a4dcb",
+    "medicine": "Sertraline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "da7b8625f40bdf9342cc",
+    "medicine": "Silver sulfadiazine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "5895faf91a801bf4a539",
+    "medicine": "Sodium hyaluronate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "cc417216f63958079a81",
+    "medicine": "Sorafenib",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "0a24b3ca146c86ee0e0e",
+    "medicine": "St. john's wort",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "927f0a4c6c4ac24d5f49",
+    "medicine": "Sucralfate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b489d66c59b9ec685ef6",
+    "medicine": "Sulfamethoxazole / trimethoprim",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4da9c3c3fe172cb021e1",
+    "medicine": "Sumatriptan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b133f3836c264e4aeb00",
+    "medicine": "Tadalafil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "ea6cf705c90b7117de19",
+    "medicine": "Tamoxifen",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c116b770257f1a96793f",
+    "medicine": "Temazepam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a7974e78586ea9ce167f",
+    "medicine": "Terbinafine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "c05d5f5b1cac8320b664",
+    "medicine": "Teriparatide",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3f1c7f80fec70d1bb717",
+    "medicine": "Testosterone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d512f7e78d270c4d07d0",
+    "medicine": "Thyroid desiccated",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "dbed794e8fe1700b0b52",
+    "medicine": "Tizanidine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f6e48e8050ce6853c7db",
+    "medicine": "Topiramate",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4b9aefb2b0502f024383",
+    "medicine": "Tramadol",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d9e72cbc2c841edaa678",
+    "medicine": "Trandolapril / verapamil",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "25eafa62120777f9feb4",
+    "medicine": "Trazodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "7547af43816e97e48208",
+    "medicine": "Triamcinolone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "1e6102f83f00bacd7122",
+    "medicine": "Triazolam",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2725c46c5d31299ac3bc",
+    "medicine": "Trihexyphenidyl",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "b75396f2564fd6a22809",
+    "medicine": "Turmeric",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "d73393964c2871f5af2f",
+    "medicine": "Undecylenic acid",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "53f3d9cf0db12b78609a",
+    "medicine": "Vancomycin",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a3fc896f4b8a44aa1497",
+    "medicine": "Varenicline",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "2994af77a5e628c803be",
+    "medicine": "Venlafaxine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "06ec75c237a8ab4933a7",
+    "medicine": "Vilazodone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "cb721de74b34cb6168ca",
+    "medicine": "Vortioxetine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "16449262b12923f96110",
+    "medicine": "Yohimbine",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "4b8361360f3f86140d5c",
+    "medicine": "Zaleplon",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "3aafeb7b86987a105f4e",
+    "medicine": "Ziprasidone",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "f5de787f862ff7a26d6e",
+    "medicine": "Zolmitriptan",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "87aa2e569fe9e74bff1c",
+    "medicine": "Zolpidem",
+    "condition": "Not Listed / Othe",
+    "reason": "non_condition_placeholder"
+  },
+  {
+    "pair_id": "a95171c15f993ad00848",
+    "medicine": "Propranolol",
+    "condition": "Pe",
+    "reason": "too_short_to_interpret"
+  },
+  {
+    "pair_id": "5fec28f6f1398ae85842",
+    "medicine": "Salicylic acid / urea",
+    "condition": "t Care",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "8f89030562b1da1fd390",
+    "medicine": "Salvax Duo",
+    "condition": "t Care",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "d3f93faddf110e1306cf",
+    "medicine": "Cyclobenzaprine",
+    "condition": "t Pac with Cyclobenzaprine (cyclobenzaprine)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "f215ecd3e309d43f3183",
+    "medicine": "Mycophenolic acid",
+    "condition": "tic (mycophenolic acid)",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "43e1c0c2e6656e8bc03b",
+    "medicine": "Simethicone",
+    "condition": "unctional Gastric Disorde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "d504815a83d2054349ae",
+    "medicine": "Itraconazole",
+    "condition": "ungal Infection Prophylaxis",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e719aa55fb5471b264e6",
+    "medicine": "Fluconazole",
+    "condition": "ungal Pneumonia",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "31e381a593fd9f18e0b8",
+    "medicine": "Aleve",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "e5342dc9092ded79b48a",
+    "medicine": "Diclofenac",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "bb845bf9b19d98dcd2b7",
+    "medicine": "Ibuprofen",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "99d340b7b5ac3d99aa7d",
+    "medicine": "Indocin",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "7e7d2f609385232c969b",
+    "medicine": "Indomethacin",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "4524fbea7c64fcb3ca60",
+    "medicine": "Nabumetone",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "757d7cec0ecd189c4f7b",
+    "medicine": "Naproxen",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "79f33e306a5d478af7e4",
+    "medicine": "Relafen",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  },
+  {
+    "pair_id": "5b4578b3141839a1989f",
+    "medicine": "Voltaren",
+    "condition": "zen Shoulde",
+    "reason": "leading_character_scrape_fragment"
+  }
+]
