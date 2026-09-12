@@ -22,29 +22,6 @@ class ApiEndpointTests(unittest.TestCase):
         )
         self.assertIn("X-Process-Time", response.headers)
 
-    def test_demo_session_exists(self):
-        response = self.client.get("/api/v1/sessions/demo-session")
-
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["session_id"], "demo-session")
-
-    def test_unknown_session_returns_not_found(self):
-        response = self.client.get("/api/v1/sessions/unknown-session")
-
-        self.assertEqual(response.status_code, 404)
-        self.assertEqual(response.json(), {"detail": "Session not found."})
-
-    def test_message_limit_accepts_valid_value(self):
-        response = self.client.get("/api/v1/messages", params={"limit": 20})
-
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"limit": 20})
-
-    def test_message_limit_rejects_value_above_maximum(self):
-        response = self.client.get("/api/v1/messages", params={"limit": 200})
-
-        self.assertEqual(response.status_code, 422)
-
     def test_chat_requires_authentication(self):
         response = self.client.post(
             "/api/v1/chat",

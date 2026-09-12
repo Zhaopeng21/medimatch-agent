@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 import unittest
 from unittest.mock import Mock, patch
+from uuid import uuid4
 
 from langchain_core.messages import AIMessage, HumanMessage
 
@@ -21,6 +22,32 @@ def reply(state):
 
 
 class ChatServiceTests(unittest.TestCase):
+    def test_idempotent_message_is_processed_once_and_rejects_changed_content(self):
+        runner = Mock(side_effect=reply)
+        service = ChatService(runner=runner)
+        message_id = str(uuid4())
+
+        first = service.send("user", "headache", None, message_id=message_id)
+        repeated = service.send("user", "headache", None, message_id=message_id)
+
+        self.assertEqual(repeated, first)
+        self.assertEqual(runner.call_count, 1)
+        with self.assertRaises(ChatError) as conflict:
+            service.send("user", "different text", None, message_id=message_id)
+        self.assertEqual(conflict.exception.status_code, 409)
+
+    def test_failed_idempotent_message_can_be_retried(self):
+        runner = Mock(side_effect=RuntimeError("temporary"))
+        service = ChatService(runner=runner)
+        message_id = str(uuid4())
+
+        with self.assertRaises(ChatError):
+            service.send("user", "headache", None, message_id=message_id)
+        runner.side_effect = reply
+        service.send("user", "headache", None, message_id=message_id)
+
+        self.assertEqual(runner.call_count, 2)
+
     def test_previous_context_and_full_conversation_are_passed_to_engine(self):
         runner = Mock(side_effect=reply)
         service = ChatService(runner=runner)

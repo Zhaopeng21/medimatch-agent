@@ -4,6 +4,7 @@ import unittest
 import fakeredis
 from langchain_core.messages import AIMessage, HumanMessage
 from redis.exceptions import ConnectionError
+from uuid import uuid4
 
 from medimatch.ai.schemas import PatientContext, TriageDecision
 from medimatch.services.chat_service import ChatError
@@ -50,6 +51,36 @@ class RedisChatServiceTests(unittest.TestCase):
         ttl = self.client.ttl(f"test-medimatch:chat:session:{first.session_id}")
         self.assertGreater(ttl, 0)
         self.assertLessEqual(ttl, 1800)
+
+    def test_workers_share_idempotent_response_without_raw_identifiers_in_key(self):
+        runner = Mock(side_effect=reply)
+        first_worker = self.service(runner=runner)
+        second_worker = self.service(runner=runner)
+        message_id = str(uuid4())
+
+        first = first_worker.send("owner-private", "headache", None, message_id=message_id)
+        repeated = second_worker.send("owner-private", "headache", None, message_id=message_id)
+
+        self.assertEqual(repeated, first)
+        self.assertEqual(runner.call_count, 1)
+        keys = [key for key in self.client.scan_iter("test-medimatch:chat:idempotency:*")]
+        self.assertEqual(len(keys), 1)
+        self.assertNotIn("owner-private", keys[0])
+        self.assertNotIn(message_id, keys[0])
+        self.assertGreater(self.client.ttl(keys[0]), 0)
+
+    def test_failed_idempotent_message_releases_claim_for_retry(self):
+        runner = Mock(side_effect=RuntimeError("temporary"))
+        service = self.service(runner=runner)
+        message_id = str(uuid4())
+
+        with self.assertRaises(ChatError):
+            service.send("owner", "headache", None, message_id=message_id)
+        runner.side_effect = reply
+        service.send("owner", "headache", None, message_id=message_id)
+
+        self.assertEqual(runner.call_count, 2)
+
 
     def test_owner_isolation_delete_and_shutdown_do_not_leak_or_clear_shared_state(self):
         first_worker = self.service()

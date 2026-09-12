@@ -37,10 +37,18 @@ class ChatApiTests(unittest.TestCase):
         self.service.clear_all()
 
     def test_real_adapter_response_and_follow_up(self):
-        first = self.client.post("/api/v1/chat", json={"message": "Hello"})
+        first_message_id = str(uuid4())
+        first = self.client.post(
+            "/api/v1/chat",
+            json={"message": "Hello", "message_id": first_message_id},
+            headers={"X-Request-ID": "acceptance-request-1"},
+        )
         self.assertEqual(first.status_code, 200)
         self.assertEqual(first.headers["Cache-Control"], "no-store")
+        self.assertEqual(first.headers["X-Request-ID"], "acceptance-request-1")
+        self.assertIn("X-Process-Time", first.headers)
         body = first.json()
+        self.assertEqual(body["message_id"], first_message_id)
         self.assertEqual(body["triage_status"], "INQUIRING")
         self.assertEqual(body["patient_context"]["primary_symptom"], "test symptom")
         second = self.client.post("/api/v1/chat", json={
@@ -49,6 +57,18 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(second.status_code, 200)
         self.assertEqual(second.json()["session_id"], body["session_id"])
         self.assertEqual(len(self.runner.call_args.args[0]["messages"]), 4)
+
+    def test_duplicate_message_id_reuses_response_without_invoking_agent_twice(self):
+        message_id = str(uuid4())
+        payload = {"message": "Hello", "message_id": message_id}
+
+        first = self.client.post("/api/v1/chat", json=payload)
+        second = self.client.post("/api/v1/chat", json=payload)
+
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(second.json(), first.json())
+        self.assertEqual(self.runner.call_count, 1)
 
     def test_missing_and_invalid_token_never_invoke_ai(self):
         app.dependency_overrides.pop(get_current_user)

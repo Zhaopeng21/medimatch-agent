@@ -1,6 +1,7 @@
 """Redis implementation of temporary, owner-scoped AI conversations."""
 
 import json
+from hashlib import sha256
 import logging
 from threading import BoundedSemaphore
 from typing import Callable
@@ -38,6 +39,7 @@ class RedisChatService(ChatService):
         max_user_sessions: int = 5,
         max_turns: int = 20,
         max_concurrent: int = 4,
+        idempotency_ttl_seconds: int = 300,
     ):
         self._client = client
         self._key_prefix = key_prefix
@@ -47,6 +49,7 @@ class RedisChatService(ChatService):
         self._max_user_sessions = max_user_sessions
         self._max_turns = max_turns
         self._slots = BoundedSemaphore(max_concurrent)
+        self._idempotency_ttl = idempotency_ttl_seconds
 
     def _session_key(self, session_id: str) -> str:
         return f"{self._key_prefix}:chat:session:{session_id}"
@@ -57,6 +60,71 @@ class RedisChatService(ChatService):
     @property
     def _all_sessions_key(self) -> str:
         return f"{self._key_prefix}:chat:sessions"
+
+    def _idempotency_key(self, owner_id: str, message_id: str) -> str:
+        digest = sha256(f"{owner_id}:{message_id}".encode("utf-8")).hexdigest()
+        return f"{self._key_prefix}:chat:idempotency:{digest}"
+
+    def _claim_idempotency(
+        self,
+        owner_id: str,
+        message_id: str | None,
+        message: str,
+    ) -> ChatResponse | None:
+        if message_id is None:
+            return None
+        key = self._idempotency_key(owner_id, message_id)
+        fingerprint = self._message_fingerprint(message)
+        processing = json.dumps(
+            {"state": "processing", "fingerprint": fingerprint},
+            separators=(",", ":"),
+        )
+        if self._client.set(key, processing, ex=self._idempotency_ttl, nx=True):
+            return None
+        raw = self._client.get(key)
+        if raw is None:
+            if self._client.set(key, processing, ex=self._idempotency_ttl, nx=True):
+                return None
+            raise ChatError(409, "This message is already being processed. Please wait before retrying.")
+        try:
+            record = json.loads(raw)
+            if record.get("fingerprint") != fingerprint:
+                raise ChatError(409, "This message ID was already used for different content.")
+            if record.get("state") == "completed":
+                return ChatResponse.model_validate(record["response"])
+        except ChatError:
+            raise
+        except (KeyError, TypeError, ValueError):
+            logger.warning("Invalid Redis idempotency state rejected")
+            raise ChatError(503, "Temporary conversation storage is unavailable. Please try again.") from None
+        raise ChatError(409, "This message is already being processed. Please wait before retrying.")
+
+    def _complete_idempotency(
+        self,
+        owner_id: str,
+        message_id: str | None,
+        message: str,
+        response: ChatResponse,
+    ) -> None:
+        if message_id is None:
+            return
+        record = json.dumps(
+            {
+                "state": "completed",
+                "fingerprint": self._message_fingerprint(message),
+                "response": response.model_dump(mode="json"),
+            },
+            separators=(",", ":"),
+        )
+        self._client.set(
+            self._idempotency_key(owner_id, message_id),
+            record,
+            ex=self._idempotency_ttl,
+        )
+
+    def _abandon_idempotency(self, owner_id: str, message_id: str | None) -> None:
+        if message_id is not None:
+            self._client.delete(self._idempotency_key(owner_id, message_id))
 
     def _serialize(self, session: _Conversation) -> str:
         messages = []
@@ -182,8 +250,25 @@ class RedisChatService(ChatService):
         except RedisError:
             raise ChatError(503, "Temporary conversation storage is unavailable. Please try again.") from None
 
-    def send(self, owner_id: str, message: str, session_id: str | None) -> ChatResponse:
+    def send(
+        self,
+        owner_id: str,
+        message: str,
+        session_id: str | None,
+        *,
+        message_id: str | None = None,
+    ) -> ChatResponse:
+        try:
+            cached_response = self._claim_idempotency(owner_id, message_id, message)
+        except RedisError:
+            raise ChatError(503, "Temporary conversation storage is unavailable. Please try again.") from None
+        if cached_response is not None:
+            return cached_response
         if not self._slots.acquire(blocking=False):
+            try:
+                self._abandon_idempotency(owner_id, message_id)
+            except RedisError:
+                pass
             raise ChatError(429, "The AI service is busy. Please try again shortly.")
         is_new = session_id is None
         lock = None
@@ -222,6 +307,7 @@ class RedisChatService(ChatService):
                 patient_context = PatientContext.model_validate(result["patient_context"])
                 response = ChatResponse(
                     session_id=session_id,
+                    message_id=message_id,
                     assistant_message=reply,
                     triage_status=decision.status if decision else None,
                     tool_intent=route.intent if route else None,
@@ -244,8 +330,13 @@ class RedisChatService(ChatService):
                 raise ChatError(409, "This conversation was cleared. Start a new conversation.")
             self._client.expire(self._owner_key(owner_id), self._ttl * 2)
             self._client.expire(self._all_sessions_key, self._ttl * 2)
+            self._complete_idempotency(owner_id, message_id, message, response)
             return response
         except (RedisError, LockError):
+            try:
+                self._abandon_idempotency(owner_id, message_id)
+            except RedisError:
+                pass
             if is_new and session_id:
                 try:
                     self._client.delete(self._session_key(session_id))
@@ -253,6 +344,10 @@ class RedisChatService(ChatService):
                     pass
             raise ChatError(503, "Temporary conversation storage is unavailable. Please try again.") from None
         except Exception:
+            try:
+                self._abandon_idempotency(owner_id, message_id)
+            except RedisError:
+                pass
             if is_new and session_id:
                 try:
                     self._client.delete(self._session_key(session_id))

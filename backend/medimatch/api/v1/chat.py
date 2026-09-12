@@ -43,6 +43,7 @@ def send_chat_message(
             str(current_user.id),
             payload.message,
             str(payload.session_id) if payload.session_id else None,
+            message_id=str(payload.message_id),
         )
     except ChatError as error:
         raise HTTPException(status_code=error.status_code, detail=error.detail) from None

@@ -1,9 +1,11 @@
-"""Bridge to the unchanged Streamlit/LangGraph engine; state is RAM-only.
+"""Bridge to the unchanged LangGraph engine with temporary conversation state.
 
-No conversation database, files, or LangSmith traces. Run with one Uvicorn worker.
+The local fallback uses process memory; Docker uses Redis across workers. Neither
+mode writes conversations to PostgreSQL, files, or LangSmith traces.
 """
 
 from dataclasses import dataclass, field
+from hashlib import sha256
 import logging
 from threading import BoundedSemaphore, Lock, RLock
 from time import monotonic
@@ -60,6 +62,7 @@ class ChatService:
         max_user_sessions: int = 5,
         max_turns: int = 20,
         max_concurrent: int = 4,
+        idempotency_ttl_seconds: int = 300,
     ):
         self._runner = runner
         self._clock = clock
@@ -70,6 +73,65 @@ class ChatService:
         self._sessions: dict[str, _Conversation] = {}
         self._lock = RLock()
         self._slots = BoundedSemaphore(max_concurrent)
+        self._idempotency_ttl = idempotency_ttl_seconds
+        self._idempotency: dict[
+            tuple[str, str], tuple[float, str, ChatResponse | None]
+        ] = {}
+
+    @staticmethod
+    def _message_fingerprint(message: str) -> str:
+        return sha256(message.encode("utf-8")).hexdigest()
+
+    def _claim_idempotency(
+        self,
+        owner_id: str,
+        message_id: str | None,
+        message: str,
+    ) -> ChatResponse | None:
+        if message_id is None:
+            return None
+        now = self._clock()
+        key = (owner_id, message_id)
+        fingerprint = self._message_fingerprint(message)
+        with self._lock:
+            expired = [item for item, record in self._idempotency.items() if record[0] <= now]
+            for item in expired:
+                del self._idempotency[item]
+            existing = self._idempotency.get(key)
+            if existing is not None:
+                _, saved_fingerprint, response = existing
+                if saved_fingerprint != fingerprint:
+                    raise ChatError(409, "This message ID was already used for different content.")
+                if response is None:
+                    raise ChatError(409, "This message is already being processed. Please wait before retrying.")
+                return response.model_copy(deep=True)
+            self._idempotency[key] = (
+                now + self._idempotency_ttl,
+                fingerprint,
+                None,
+            )
+        return None
+
+    def _complete_idempotency(
+        self,
+        owner_id: str,
+        message_id: str | None,
+        message: str,
+        response: ChatResponse,
+    ) -> None:
+        if message_id is None:
+            return
+        with self._lock:
+            self._idempotency[(owner_id, message_id)] = (
+                self._clock() + self._idempotency_ttl,
+                self._message_fingerprint(message),
+                response.model_copy(deep=True),
+            )
+
+    def _abandon_idempotency(self, owner_id: str, message_id: str | None) -> None:
+        if message_id is not None:
+            with self._lock:
+                self._idempotency.pop((owner_id, message_id), None)
 
     def purge_expired(self) -> None:
         with self._lock:
@@ -84,6 +146,7 @@ class ChatService:
     def clear_all(self) -> None:
         with self._lock:
             self._sessions.clear()
+            self._idempotency.clear()
 
     def delete(self, owner_id: str, session_id: str) -> None:
         with self._lock:
@@ -111,8 +174,19 @@ class ChatService:
                 raise ChatError(409, "A reply is still being prepared. Please wait before sending again.")
             return session_id, session
 
-    def send(self, owner_id: str, message: str, session_id: str | None) -> ChatResponse:
+    def send(
+        self,
+        owner_id: str,
+        message: str,
+        session_id: str | None,
+        *,
+        message_id: str | None = None,
+    ) -> ChatResponse:
+        cached_response = self._claim_idempotency(owner_id, message_id, message)
+        if cached_response is not None:
+            return cached_response
         if not self._slots.acquire(blocking=False):
+            self._abandon_idempotency(owner_id, message_id)
             raise ChatError(429, "The AI service is busy. Please try again shortly.")
         session = None
         is_new = session_id is None
@@ -137,6 +211,7 @@ class ChatService:
                 patient_context = PatientContext.model_validate(result["patient_context"])
                 response = ChatResponse(
                     session_id=session_id,
+                    message_id=message_id,
                     assistant_message=reply,
                     triage_status=decision.status if decision else None,
                     tool_intent=route.intent if route else None,
@@ -152,8 +227,10 @@ class ChatService:
                 session.messages = [*messages, AIMessage(content=reply)]
                 session.patient_context = patient_context
                 session.turns += 1
+            self._complete_idempotency(owner_id, message_id, message, response)
             return response
         except Exception:
+            self._abandon_idempotency(owner_id, message_id)
             if is_new and session is not None:
                 with self._lock:
                     self._sessions.pop(session_id, None)
@@ -168,6 +245,7 @@ class ChatService:
 
 def _build_chat_service() -> ChatService:
     from medimatch.core.config import (
+        CHAT_IDEMPOTENCY_TTL_SECONDS,
         CHAT_SESSION_BACKEND,
         CHAT_SESSION_TTL_SECONDS,
         REDIS_KEY_PREFIX,
@@ -181,8 +259,12 @@ def _build_chat_service() -> ChatService:
             client=redis_client,
             key_prefix=REDIS_KEY_PREFIX,
             ttl_seconds=CHAT_SESSION_TTL_SECONDS,
+            idempotency_ttl_seconds=CHAT_IDEMPOTENCY_TTL_SECONDS,
         )
-    return ChatService(ttl_seconds=CHAT_SESSION_TTL_SECONDS)
+    return ChatService(
+        ttl_seconds=CHAT_SESSION_TTL_SECONDS,
+        idempotency_ttl_seconds=CHAT_IDEMPOTENCY_TTL_SECONDS,
+    )
 
 
 chat_service = _build_chat_service()

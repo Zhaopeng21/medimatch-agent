@@ -1,5 +1,5 @@
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -17,6 +17,10 @@ class ChatRequest(BaseModel):
         default=None,
         description="Existing session ID. Omit it to start a new session.",
     )
+    message_id: UUID = Field(
+        default_factory=uuid4,
+        description="Stable client message ID used to prevent duplicate Agent calls.",
+    )
 
     @field_validator("message")
     @classmethod
@@ -29,6 +33,7 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     session_id: str
+    message_id: str | None = None
     assistant_message: str
     triage_status: Literal["INQUIRING", "MINOR", "MODERATE", "URGENT"] | None = None
     tool_intent: Literal["SYMPTOM_TRIAGE", "MEDICINE_INFO", "FIND_GP", "FIND_URGENT_CARE", "GENERAL_MEDICAL"] | None = None
