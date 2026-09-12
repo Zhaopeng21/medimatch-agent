@@ -27,17 +27,18 @@ Open health navigator connects to the existing LangGraph engine through the
 JWT-protected FastAPI chat endpoint. It supports follow-up questions, triage
 state, safe map/medicine links and clearing the conversation.
 
-Chat and symptom context are RAM-only, not browser storage or a database.
-The backend uses owner-scoped temporary sessions with a 30-minute idle expiry.
-See ../../docs/web-ai-chat.md for startup, privacy boundaries and acceptance steps.
+Chat and symptom context are temporary rather than permanently stored in
+PostgreSQL. The backend uses owner-scoped Redis sessions with a 30-minute idle
+expiry. See [the archived web chat implementation notes](../../docs/history/web-ai-chat.md)
+for the original acceptance steps and historical design decisions.
 
 ## Local development
 
 Copy `.env.example` to `.env`, start the FastAPI backend on port 8000, then run:
 
 ```powershell
-pnpm install
-pnpm dev
+pnpm.cmd install
+pnpm.cmd dev
 ```
 
 Open `http://localhost:3000`.
@@ -45,6 +46,7 @@ Open `http://localhost:3000`.
 ## Quality checks
 
 ```powershell
-pnpm lint
-pnpm build
+pnpm.cmd lint
+pnpm.cmd test
+pnpm.cmd build
 ```

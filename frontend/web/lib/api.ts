@@ -31,6 +31,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
+    public readonly requestId: string | null = null,
   ) {
     super(message);
   }
@@ -48,10 +49,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as {
       detail?: string;
+      request_id?: string;
     } | null;
     throw new ApiError(
       typeof body?.detail === 'string' ? body.detail : 'Please check your request and try again.',
       response.status,
+      response.headers.get('X-Request-ID') ?? body?.request_id ?? null,
     );
   }
 
@@ -91,6 +94,7 @@ export type PatientContext = {
 
 export type ChatResponse = {
   session_id: string;
+  message_id: string | null;
   assistant_message: string;
   triage_status: 'INQUIRING' | 'MINOR' | 'MODERATE' | 'URGENT' | null;
   tool_intent: string | null;
@@ -101,12 +105,13 @@ export function sendChatMessage(
   token: string,
   message: string,
   sessionId: string | null,
+  messageId: string,
   signal: AbortSignal,
 ): Promise<ChatResponse> {
   return request<ChatResponse>('/api/v1/chat', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ message, session_id: sessionId }),
+    body: JSON.stringify({ message, session_id: sessionId, message_id: messageId }),
     cache: 'no-store',
     signal,
   });

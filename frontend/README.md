@@ -1,7 +1,13 @@
 # MediMatch Frontend
 
-- `legacy_streamlit/` contains the current runnable UI prototype.
-- `web/` is reserved for the future React and TypeScript application.
+The active frontend is the React and TypeScript application in `web/`.
 
-The React frontend will communicate with the Python backend through HTTP and
-will never import the Python AI package directly.
+It communicates with FastAPI over HTTP and never imports Python AI modules
+directly. Start the backend separately, then run:
+
+```powershell
+cd web
+pnpm.cmd dev
+```
+
+Open <http://localhost:3000>.

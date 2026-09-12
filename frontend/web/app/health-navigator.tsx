@@ -47,6 +47,7 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
   const [needsNewConversation, setNeedsNewConversation] = useState(false);
   const session = useRef<string | null>(null);
   const activeRequest = useRef<AbortController | null>(null);
+  const pendingMessage = useRef<{ id: string; text: string } | null>(null);
   const busy = useRef(false);
   const mounted = useRef(true);
   const bottom = useRef<HTMLDivElement>(null);
@@ -81,7 +82,11 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
     setIsSending(true);
     setError('');
     setDraft('');
-    const userMessage: ChatMessage = { id: crypto.randomUUID(), role: 'user', content: text };
+    const messageId = pendingMessage.current?.text === text
+      ? pendingMessage.current.id
+      : crypto.randomUUID();
+    pendingMessage.current = { id: messageId, text };
+    const userMessage: ChatMessage = { id: messageId, role: 'user', content: text };
     setMessages((previous) => [...previous, userMessage]);
     const controller = new AbortController();
     activeRequest.current = controller;
@@ -91,9 +96,10 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
       controller.abort();
     }, 180_000);
     try {
-      const response = await sendChatMessage(token, text, session.current, controller.signal);
+      const response = await sendChatMessage(token, text, session.current, messageId, controller.signal);
       if (!mounted.current || controller.signal.aborted) return;
       session.current = response.session_id;
+      pendingMessage.current = null;
       setResult(response);
       setMessages((previous) => [...previous, {
         id: crypto.randomUUID(), role: 'assistant', content: response.assistant_message,
@@ -104,19 +110,20 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
       setDraft(text);
       if (requestError instanceof ApiError) {
         if (requestError.status === 401 || requestError.status === 403) {
+          pendingMessage.current = null;
           onSessionExpired();
           return;
         }
-        setError(requestError.message);
+        setError(`${requestError.message}${requestError.requestId ? ` Reference: ${requestError.requestId}` : ''}`);
         if (requestError.status === 404 || (requestError.status === 409 && /cleared|limit/.test(requestError.message))) {
+          pendingMessage.current = null;
           setNeedsNewConversation(true);
         }
       } else {
-        // An interrupted request may still finish on the server; do not silently replay it.
-        setNeedsNewConversation(true);
+        // A retry reuses messageId, so a server-side completion is not processed twice.
         setError(timedOut
-          ? 'The AI took too long to respond. Start a new conversation before retrying. Do not wait for AI in an emergency.'
-          : 'The connection was interrupted. Check that the backend is running, then start a new conversation.');
+          ? 'The browser stopped waiting. You can retry the same message safely. Do not wait for AI in an emergency.'
+          : 'The connection was interrupted. Check that the backend is running, then retry the same message.');
       }
     } finally {
       window.clearTimeout(timeout);
@@ -147,6 +154,7 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
       }
     } finally {
       session.current = null;
+      pendingMessage.current = null;
       busy.current = false;
       if (mounted.current) {
         setMessages([welcome]);
@@ -252,8 +260,8 @@ export function HealthNavigator({ token, onBack, onLogout, onSessionExpired }: {
             <Card className="border-primary/15 bg-primary/5">
               <CardHeader><CardTitle className="flex items-center gap-2 text-base"><ShieldCheck className="size-4" /> Temporary by design</CardTitle></CardHeader>
               <CardContent className="space-y-3 text-xs leading-5 text-muted-foreground">
-                <p>Messages and symptom context stay in this page and temporary server memory, not our database or browser storage.</p>
-                <p>New conversation clears the current chat. Leaving or refreshing starts fresh; we attempt to clear server memory too. Unused sessions expire after 30 minutes, checked every minute.</p>
+                <p>Messages and symptom context stay in this page and temporary Redis/server memory, not our PostgreSQL database or browser storage.</p>
+                <p>New conversation clears the current chat. Leaving or refreshing starts fresh; we attempt to clear temporary server state too. Unused sessions expire automatically after 30 minutes.</p>
                 <p>Messages are sent to our AI provider (Groq) to generate replies. Location searches use Google Maps. Avoid names, contact details or other identifying information.</p>
                 <p>Each conversation supports up to 20 messages from you. Keep this page open for follow-up questions.</p>
               </CardContent>
