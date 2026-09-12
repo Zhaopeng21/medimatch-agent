@@ -5,6 +5,13 @@ for New Zealand. It combines a React/Vinext web client, FastAPI, PostgreSQL,
 Redis, LangGraph, RAG, Groq and Google Maps. It is a technical demonstration,
 not a clinical diagnostic product.
 
+## Requirements baseline
+
+The authoritative product scope, requirement IDs, acceptance criteria, delivery
+milestones and change process are defined in
+[`docs/MediMatch-PRD-v1.md`](docs/MediMatch-PRD-v1.md). Historical day logs and
+older roadmaps record development history but do not override that baseline.
+
 ## Docker Compose startup
 
 The complete local stack is defined in `compose.yaml`:
@@ -30,7 +37,6 @@ for verification, shutdown and data-lifecycle details.
 
 ```text
 frontend/                 User interfaces only
-  legacy_streamlit/       Legacy Streamlit prototype
   web/                    React + TypeScript client
 
 backend/                  All Python server-side code
@@ -59,7 +65,9 @@ rather than importing Python AI modules directly.
 - Redis temporary sessions and rate limiting
 - React, TypeScript and Vinext
 - Docker Compose
-- Streamlit legacy UI
+
+Historical experiments are kept outside the runtime application under
+`experiments/`.
 
 ## Local setup
 
@@ -69,12 +77,6 @@ directory:
 ```powershell
 cd backend
 uv sync
-```
-
-Run the current Streamlit prototype:
-
-```powershell
-uv run streamlit run ../frontend/legacy_streamlit/app.py
 ```
 
 Run backend tests:

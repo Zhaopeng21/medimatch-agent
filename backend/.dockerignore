@@ -8,5 +8,7 @@
 **/*.py[cod]
 tests/
 data/archive/
+data/external/
+data/pipeline/
 .git/
 .gitignore

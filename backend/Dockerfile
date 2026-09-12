@@ -26,7 +26,7 @@ COPY alembic ./alembic
 COPY medimatch ./medimatch
 COPY data ./data
 
-RUN mkdir -p "$HF_HOME" && chown -R medimatch:medimatch /app /home/medimatch
+RUN mkdir -p "$HF_HOME" && chown -R medimatch:medimatch /home/medimatch
 
 USER medimatch
 EXPOSE 8000
