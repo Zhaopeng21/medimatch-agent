@@ -1,8 +1,12 @@
-# MediMatch fixed development roadmap
+# MediMatch historical development roadmap
 
-This document is the source of truth for the next development stages. Follow the
-steps in order. Do not reorder, skip, or expand the scope without the user's
-explicit approval.
+> Status: historical execution record through the earlier engineering stages.
+> Since 2026-09-12, the authoritative requirements and current delivery order are
+> defined in [MediMatch-PRD-v1.md](../MediMatch-PRD-v1.md). This file no longer
+> overrides the PRD.
+
+This document records the previously agreed development sequence. Preserve it
+for project history; use the current PRD for new scope and acceptance decisions.
 
 ## Fixed product boundary
 
@@ -58,6 +62,10 @@ Status: completed and verified with Docker Desktop on 2026-09-02.
   volume.
 
 ### 5. Improve logs, timeouts, retries, and Agent reliability
+
+Status: completed in code on 2026-09-03. Request correlation, privacy-safe JSON
+logs, stage timings, bounded provider retries and Redis-backed chat idempotency
+are covered by automated tests.
 
 - Request IDs and structured logs without raw medical text.
 - Per-stage latency for memory, triage, routing, RAG, model, and map tools.

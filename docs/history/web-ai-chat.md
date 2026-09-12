@@ -1,5 +1,8 @@
 # 网页 AI 聊天：启动与验收
 
+> 历史实现记录。当前范围、运行方式和验收标准以
+> [MediMatch-PRD-v1.md](../MediMatch-PRD-v1.md) 为准；Streamlit 原型已移除。
+
 这次只添加 React → FastAPI → 现有 LangGraph 的连接层。原有的 AI
 工作流、提示词、药品检索、地图工具和 Streamlit 页面不需要改动。
 Streamlit 不需要和网页同时启动。

@@ -6,16 +6,17 @@ PostgreSQL is the system of record for accounts and ordinary back-office data.
 
 - `users`: login identity, password hash, display name, active status, and role.
 - `admin_audit_logs`: privileged account status changes.
-- Future ordinary-business tables: favourites and user feedback.
+- `medicine_favourites`: each user's saved medicine ingredients.
+- `feedback`: user feedback, handling status and administrator response.
 
 MediMatch does not store raw symptom messages, medical conversations, or inferred
 health profiles in PostgreSQL by default.
 
-## Frozen AI data pipeline
+## AI data pipeline
 
-The current NZ catalogue JSON and FAISS index remain unchanged. The admin API has
-no endpoint for adding, editing, deleting, importing, reviewing, or rebuilding AI
-knowledge. The medicine count on the dashboard is read-only.
+The medicine catalogue JSON and versioned FAISS pipeline are built offline. The
+admin API has no endpoint for adding, editing, deleting, importing, reviewing, or
+rebuilding AI knowledge. The medicine count on the dashboard is read-only.
 
 ## Admin v1 scope
 
