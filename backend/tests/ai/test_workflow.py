@@ -37,9 +37,12 @@ class WorkflowRoutingTests(unittest.TestCase):
         )
         self.assertEqual(route_after_triage(state), "urgent_care")
 
-    def test_gp_query_routes_to_gp_tool(self):
+    def test_inquiring_triage_continues_questioning_before_tool_routing(self):
         state = self.make_state("INQUIRING", "FIND_GP")
-        self.assertEqual(route_after_triage(state), "tool_router")
+        self.assertEqual(route_after_triage(state), "action")
+
+    def test_gp_intent_routes_to_gp_tool(self):
+        state = self.make_state("MINOR", "FIND_GP")
         self.assertEqual(route_after_tool_router(state), "gp")
 
     def test_urgent_care_query_routes_to_urgent_care_tool(self):

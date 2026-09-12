@@ -2,8 +2,10 @@ from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import END, StateGraph
 
 from medimatch.core.config import llm
+from medimatch.core.observability import observe_stage
 from medimatch.ai.schemas import (
     PatientContext,
+    PatientContextUpdate,
     PatientState,
     TriageDecision,
     ToolRoute,
@@ -15,19 +17,25 @@ from medimatch.ai.tools.google_maps_tool import find_local_gp, find_urgent_care
 from medimatch.ai.tools.medicine_tool import get_medicine_information, get_medicine_link
 
 
-def build_case_summary(patient_context: PatientContext) -> str:
+def build_case_summary(patient_context: PatientContext, retrieval_topic: str = "") -> str:
     """Format the existing conversation memory for medicine retrieval."""
-    red_flags = ", ".join(patient_context.red_flags) if patient_context.red_flags else "none"
+    red_flags = ", ".join(patient_context.red_flags) if patient_context.red_flags else "not reported (not necessarily assessed)"
 
     return (
         f"Primary symptom: {patient_context.primary_symptom or 'unknown'}\n"
         f"Duration: {patient_context.duration or 'unknown'}\n"
         f"Severity: {patient_context.severity or 'unknown'}\n"
         f"Location: {patient_context.location or 'unknown'}\n"
-        f"Red flags: {red_flags}"
+        f"Red flags: {red_flags}\n"
+        f"Risk questions answered: {patient_context.red_flags_assessed}\n"
+        f"Explicitly denied: {', '.join(patient_context.denied_red_flags) or 'unknown'}\n"
+        f"Associated symptoms: {', '.join(patient_context.associated_symptoms) or 'unknown'}\n"
+        f"Relevant context: {', '.join(patient_context.relevant_context) or 'unknown'}\n"
+        f"Retrieval topic: {retrieval_topic}"
     )
 
 
+@observe_stage("memory_model")
 def memory_node(state: PatientState):
 
     current_context = state.get("patient_context")
@@ -35,7 +43,7 @@ def memory_node(state: PatientState):
     if current_context is None:
         current_context = PatientContext()
 
-    memory_llm = llm.with_structured_output(PatientContext)
+    memory_llm = llm.with_structured_output(PatientContextUpdate)
 
     updated_context = memory_llm.invoke(
         [
@@ -50,9 +58,14 @@ Update the context only when the user provides new information.
 Keep previously known facts unless the user explicitly changes them.
 """
             ),
-            *state["messages"],
+            *state["messages"][-3:],
         ]
     )
+
+    # Structured extraction may omit facts that were not repeated in the latest
+    # message. Preserve the existing conversation memory instead of replacing
+    # known values with null/empty fields. This is state merging, not triage logic.
+    updated_context = current_context.model_copy(update=updated_context.model_dump(exclude_none=True))
 
     return {
         "patient_context": updated_context
@@ -60,6 +73,7 @@ Keep previously known facts unless the user explicitly changes them.
 
 
 
+@observe_stage("triage_model")
 def triage_node(state: PatientState):
 
     triage_llm = llm.with_structured_output(TriageDecision)
@@ -74,13 +88,14 @@ Known patient information:
 {state.get("patient_context", PatientContext()).model_dump_json(indent=2)}
 """
             ),
-            *state["messages"],
+            state["messages"][-1],
         ]
     )
 
     return {"decision": decision}
 
 
+@observe_stage("tool_router_model")
 def tool_router_node(state: PatientState):
     """Classify non-emergency requests into the available tool paths."""
     router_llm = llm.with_structured_output(ToolRoute)
@@ -122,6 +137,8 @@ def route_after_triage(state: PatientState) -> str:
     decision = state.get("decision")
     if decision and decision.status == "URGENT":
         return "urgent_care"
+    if decision and decision.status in {"INQUIRING", "MODERATE"}:
+        return "action"
     return "tool_router"
 
 
@@ -139,6 +156,7 @@ def route_after_tool_router(state: PatientState) -> str:
     }.get(intent, "general_medical")
 
 
+@observe_stage("triage_action")
 def action_node(state: PatientState):
 
     decision = state["decision"]
@@ -153,7 +171,7 @@ def action_node(state: PatientState):
 
     elif decision.status == "MINOR":
         case_summary = build_case_summary(
-            state.get("patient_context", PatientContext())
+            state.get("patient_context", PatientContext()), decision.retrieval_topic
         )
 
         return {
@@ -176,14 +194,17 @@ def action_node(state: PatientState):
     }
 
 
+@observe_stage("gp_map_tool")
 def gp_node(state: PatientState):
     return {"messages": [AIMessage(content=find_local_gp.invoke(get_location(state)))]}
 
 
+@observe_stage("urgent_care_map_tool")
 def urgent_care_node(state: PatientState):
     return {"messages": [AIMessage(content=find_urgent_care.invoke(get_location(state)))]}
 
 
+@observe_stage("medicine_information")
 def medicine_info_node(state: PatientState):
     """Answer non-urgent medicine questions with the existing local RAG source."""
     patient_context = state.get("patient_context", PatientContext())
@@ -196,7 +217,7 @@ def medicine_info_node(state: PatientState):
                 content=get_medicine_information.invoke(
                     {
                         "user_question": state["messages"][-1].content,
-                        "case_summary": build_case_summary(patient_context),
+                        "case_summary": build_case_summary(patient_context, decision.retrieval_topic if decision else ""),
                         "triage_status": triage_status,
                     }
                 )
@@ -205,6 +226,7 @@ def medicine_info_node(state: PatientState):
     }
 
 
+@observe_stage("general_medical_fallback")
 def general_medical_node(state: PatientState):
     """Phase-one non-diagnostic fallback for questions without a matching tool."""
     return {
@@ -243,6 +265,7 @@ workflow.add_conditional_edges(
     route_after_triage,
     {
         "urgent_care": "urgent_care",
+        "action": "action",
         "tool_router": "tool_router",
     },
 )

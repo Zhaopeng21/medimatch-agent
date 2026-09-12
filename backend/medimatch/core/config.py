@@ -43,4 +43,24 @@ LOGIN_RATE_LIMIT_REQUESTS = int(os.getenv("LOGIN_RATE_LIMIT_REQUESTS", "10"))
 LOGIN_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "60"))
 REGISTER_RATE_LIMIT_REQUESTS = int(os.getenv("REGISTER_RATE_LIMIT_REQUESTS", "5"))
 REGISTER_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("REGISTER_RATE_LIMIT_WINDOW_SECONDS", "300"))
-llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+CHAT_IDEMPOTENCY_TTL_SECONDS = int(os.getenv("CHAT_IDEMPOTENCY_TTL_SECONDS", "300"))
+AI_MODEL_TIMEOUT_SECONDS = float(os.getenv("AI_MODEL_TIMEOUT_SECONDS", "45"))
+AI_MODEL_MAX_RETRIES = int(os.getenv("AI_MODEL_MAX_RETRIES", "1"))
+GOOGLE_MAPS_TIMEOUT_SECONDS = float(os.getenv("GOOGLE_MAPS_TIMEOUT_SECONDS", "10"))
+GOOGLE_MAPS_MAX_RETRIES = int(os.getenv("GOOGLE_MAPS_MAX_RETRIES", "1"))
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").strip().upper()
+EMBEDDING_MODEL_NAME = os.getenv(
+    "EMBEDDING_MODEL_NAME",
+    "data/models/all-MiniLM-L6-v2",
+)
+MEDICINE_VECTOR_PATH = os.getenv(
+    "MEDICINE_VECTOR_PATH",
+    "data/medicine_rag_v1_candidate/faiss_index",
+)
+
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature=0,
+    timeout=AI_MODEL_TIMEOUT_SECONDS,
+    max_retries=AI_MODEL_MAX_RETRIES,
+)
